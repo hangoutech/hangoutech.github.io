@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa6";
@@ -12,7 +12,8 @@ import "./Footer.scss";
    watermark, and a soft spotlight follows the pointer. */
 const WORD = "hangoutech";
 const FONT_SIZE = 200;
-const LETTER_SPACING = -0.01; // em
+const LETTER_SPACING = 0; // em
+const FONT = "Kalam, 'Comic Sans MS', cursive"; // the site's handwriting font
 
 const Watermark = () => {
   const svgRef = useRef(null);
@@ -21,6 +22,18 @@ const Watermark = () => {
   const reduce = useReducedMotion();
   const [box, setBox] = useState(null);
   const [spot, setSpot] = useState(null);
+  // line weights are in screen px; scale them down a little on small screens
+  const [k, setK] = useState(1);
+
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(([entry]) => {
+      setK(Math.max(0.5, Math.min(1, entry.contentRect.width / 1100)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -31,7 +44,7 @@ const Watermark = () => {
       const b = textRef.current.getBBox();
       if (!b.width) return;
       const ctx = document.createElement("canvas").getContext("2d");
-      ctx.font = `italic 400 ${FONT_SIZE}px "Instrument Serif"`;
+      ctx.font = `700 ${FONT_SIZE}px Kalam`;
       if ("letterSpacing" in ctx) ctx.letterSpacing = `${FONT_SIZE * LETTER_SPACING}px`;
       const m = ctx.measureText(WORD);
       const pad = 3;
@@ -43,14 +56,45 @@ const Watermark = () => {
       setBox({ x: left - pad, y: top - pad, w: right - left + pad * 2, h: bottom - top + pad * 2 });
     };
     measure();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load(`700 ${FONT_SIZE}px Kalam`, WORD).then(measure, measure);
+      document.fonts.ready.then(measure);
+    }
     return () => {
       alive = false;
     };
   }, []);
 
+  // One-time shimmer: once the outline has drawn itself in, a glow sweeps across
+  // the word left to right. After that the glow follows the cursor.
+  const sweepRef = useRef(null);
+  useEffect(() => {
+    if (!inView || !box || reduce) return undefined;
+    const y = box.y + box.h * 0.45;
+    const r = box.w * 0.16;
+    const start = setTimeout(() => {
+      sweepRef.current = animate(box.x - r, box.x + box.w + r, {
+        duration: 1.8,
+        ease: [0.45, 0, 0.25, 1],
+        onUpdate: (x) => setSpot({ x, y }),
+        onComplete: () => {
+          sweepRef.current = null;
+          setSpot(null);
+        },
+      });
+    }, 2300);
+    return () => {
+      clearTimeout(start);
+      if (sweepRef.current) sweepRef.current.stop();
+    };
+  }, [inView, box, reduce]);
+
   const onMove = (e) => {
     if (!box || !svgRef.current) return;
+    if (sweepRef.current) {
+      sweepRef.current.stop(); // the visitor takes over from the shimmer
+      sweepRef.current = null;
+    }
     const r = svgRef.current.getBoundingClientRect();
     setSpot({
       x: box.x + ((e.clientX - r.left) / r.width) * box.w,
@@ -62,9 +106,8 @@ const Watermark = () => {
   const common = {
     x: 0,
     y: 0,
-    fontFamily: "'Instrument Serif', Georgia, serif",
-    fontStyle: "italic",
-    fontWeight: 400,
+    fontFamily: FONT,
+    fontWeight: 700,
     fontSize: FONT_SIZE,
     letterSpacing: `${LETTER_SPACING}em`,
     fill: "none",
@@ -107,6 +150,10 @@ const Watermark = () => {
         <mask id="ftr-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">
           {box && <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="url(#ftr-fade)" />}
         </mask>
+        {/* halftone dots inside the letters */}
+        <pattern id="ftr-dots" patternUnits="userSpaceOnUse" width="9" height="9">
+          <circle cx="4.5" cy="4.5" r="1.15" fill="#fff" />
+        </pattern>
         <radialGradient
           id="ftr-spot"
           gradientUnits="userSpaceOnUse"
@@ -119,16 +166,38 @@ const Watermark = () => {
         </radialGradient>
       </defs>
 
+      {/*
+        Stacked strokes, all centred on the letter edges, then the word filled
+        with the footer colour on top. What survives is two clean outer lines
+        (overlapping letters like "te" and "ch" never show inner lines):
+          outer faint line : 4.5–5.5px outside the edge
+          main line        : 0–1.6px outside the edge
+      */}
       <motion.text
         ref={textRef}
         {...common}
         stroke="url(#ftr-brand)"
-        strokeOpacity="1"
-        strokeWidth="1.75"
+        strokeOpacity="0.5"
+        strokeWidth={11 * k}
         mask="url(#ftr-mask)"
-        strokeDasharray={draw ? 1800 : undefined}
+        strokeDasharray={draw ? 1400 : undefined}
         initial={false}
-        animate={draw ? { strokeDashoffset: inView ? 0 : 1800 } : undefined}
+        animate={draw ? { strokeDashoffset: inView ? 0 : 1400 } : undefined}
+        transition={{ duration: 2.6, ease: [0.65, 0, 0.35, 1], delay: 0.15 }}
+      >
+        {WORD}
+      </motion.text>
+      <text {...common} stroke="#121a2c" strokeWidth={9 * k}>
+        {WORD}
+      </text>
+      <motion.text
+        {...common}
+        stroke="url(#ftr-brand)"
+        strokeWidth={3.2 * k}
+        mask="url(#ftr-mask)"
+        strokeDasharray={draw ? 1400 : undefined}
+        initial={false}
+        animate={draw ? { strokeDashoffset: inView ? 0 : 1400 } : undefined}
         transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1] }}
       >
         {WORD}
@@ -137,10 +206,24 @@ const Watermark = () => {
         {...common}
         className={`ftr__mark-spot ${spot ? "is-on" : ""}`}
         stroke="url(#ftr-spot)"
-        strokeWidth="1.5"
+        strokeWidth={11 * k}
       >
         {WORD}
       </text>
+      <text {...common} fill="#121a2c" stroke="none">
+        {WORD}
+      </text>
+      <motion.text
+        {...common}
+        fill="url(#ftr-dots)"
+        stroke="none"
+        mask="url(#ftr-mask)"
+        initial={false}
+        animate={{ opacity: inView || reduce ? 0.14 : 0 }}
+        transition={{ duration: 1.2, delay: reduce ? 0 : 1.6 }}
+      >
+        {WORD}
+      </motion.text>
     </svg>
   );
 };

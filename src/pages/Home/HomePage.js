@@ -221,7 +221,7 @@ const Products = () => (
         <div className="prods__grid">
           {PRODUCTS.map((p, i) => (
             <Reveal key={p.key} delay={0.08 + i * 0.1}>
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="prod" style={{ "--acc": p.accent }}>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className={`prod prod--${p.key}`} style={{ "--acc": p.accent }}>
                 <div className="prod__stage">
                   <div className="prod__glow" />
                   {p.key === "gaadi" ? <GaadiMock className="prod__mock" /> : <DostMock className="prod__mock" />}
