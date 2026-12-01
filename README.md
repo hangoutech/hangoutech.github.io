@@ -1,70 +1,36 @@
-# Getting Started with Create React App
+# hangoutech.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Marketing site for Hangoutech, a software development company from Walajapet, Tamil Nadu. We also build our own
+products, [Gaadi Tracker](https://gaaditracker.in/) and [DostXpress](https://dostxpress.com/).
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+```bash
+npm ci
+npm start        # http://localhost:3000
+npm run build    # production build in ./build
+```
 
-### `npm start`
+Pushing to `master` builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
+CI builds with `CI=true`, so lint warnings fail the deploy. Keep the build warning-free.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Where things live
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Path | What |
+| --- | --- |
+| `src/styles/global.scss` | Design tokens (colours from the logo, type scale), buttons, layout helpers |
+| `src/components/motion.js` | Animation primitives: `Reveal`, `Stagger`, `SplitWords`, `Mark` (highlighter), `Scribble` (hand-drawn strokes), `Counter` |
+| `src/components/` | Header, Footer, CTA band, page hero, accordion, product UI mocks |
+| `src/data/site.js` | Contact details, stats, industries, services, process, products |
+| `src/data/industries/*.js` | Content for each `/industries/:slug` page |
+| `src/data/cases.js`, `careers.js`, `techstack.js` | Case studies, job openings, tech stack |
+| `src/pages/` | One folder per route |
 
-### `npm test`
+Most copy changes only touch `src/data/`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Type and colour
 
-### `npm run build`
+- Display: Sora · Body: Manrope · Labels: IBM Plex Mono · Handwritten notes: Kalam (all Google Fonts)
+- Ink `#121A2C`, paper `#F5F6F9`, and the four logo colours: blue `#3360D6`, red `#DC3D2E`, yellow `#F6A821`, green `#1F8A4D`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Animations respect the visitor's reduced-motion setting.

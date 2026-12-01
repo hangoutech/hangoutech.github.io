@@ -1,55 +1,104 @@
-import "./App.scss";
-import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import HeaderNavbar from "./Pages/Navbar/HeaderNavbar";
-import Footer from "./Pages/Footer/Footer";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import Lenis from "lenis";
+import "./styles/global.scss";
 
-// Pages
-import HomePage from "./Pages/Home/HomePage";
-import ContactPage from "./Pages/Contact/ContactPage";
-import IndustriesHub from "./Pages/Industries/IndustriesHub";
-import HealthcarePage from "./Pages/Industries/HealthcarePage";
-import EdTechPage from "./Pages/Industries/EdTechPage";
-import LogisticsPage from "./Pages/Industries/LogisticsPage";
-import RetailD2CPage from "./Pages/Industries/RetailD2CPage";
-import AgriculturePage from "./Pages/Industries/AgriculturePage";
-import AboutPage from "./Pages/About2/AboutPage";
-import CaseStudiesPage from "./Pages/CaseStudies/CaseStudiesPage";
-import BlogPage from "./Pages/Blog/BlogPage";
-import TechStackPage from "./Pages/TechStack/TechStackPage";
-import CareersPage from "./Pages/Careers/CareersPage";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import { EASE } from "./components/motion";
+
+import HomePage from "./pages/Home/HomePage";
+import ProductsPage from "./pages/Products/ProductsPage";
+import ServicesPage from "./pages/Services/ServicesPage";
+import ContactPage from "./pages/Contact/ContactPage";
+import IndustriesHub from "./pages/Industries/IndustriesHub";
+import IndustryPage from "./pages/Industries/IndustryPage";
+import AboutPage from "./pages/About/AboutPage";
+import CaseStudiesPage from "./pages/CaseStudies/CaseStudiesPage";
+import BlogPage from "./pages/Blog/BlogPage";
+import TechStackPage from "./pages/TechStack/TechStackPage";
+import CareersPage from "./pages/Careers/CareersPage";
+import NotFound from "./pages/NotFound";
+
+let lenis = null;
+
+function useSmoothScroll() {
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    let id;
+    const raf = (t) => {
+      lenis.raf(t);
+      id = requestAnimationFrame(raf);
+    };
+    id = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(id);
+      lenis.destroy();
+      lenis = null;
+    };
+  }, []);
+}
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const t = setTimeout(() => {
+        const el = document.getElementById(hash.slice(1));
+        if (!el) return;
+        if (lenis) lenis.scrollTo(el, { offset: -100 });
+        else el.scrollIntoView({ behavior: "smooth" });
+      }, 450);
+      return () => clearTimeout(t);
+    }
+    if (lenis) lenis.scrollTo(0, { immediate: true });
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
+const Page = ({ children }) => (
+  <motion.main
+    id="main"
+    initial={{ opacity: 0, y: 14 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -8 }}
+    transition={{ duration: 0.5, ease: EASE }}
+  >
+    {children}
+  </motion.main>
+);
+
 function App() {
+  const location = useLocation();
+  useSmoothScroll();
+
   return (
-    <div className="layout">
-      <HeaderNavbar />
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Header />
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/industries" element={<IndustriesHub />} />
-        <Route path="/industries/healthcare" element={<HealthcarePage />} />
-        <Route path="/industries/edtech" element={<EdTechPage />} />
-        <Route path="/industries/logistics" element={<LogisticsPage />} />
-        <Route path="/industries/retail-d2c" element={<RetailD2CPage />} />
-        <Route path="/industries/agriculture" element={<AgriculturePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/case-studies" element={<CaseStudiesPage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/tech-stack" element={<TechStackPage />} />
-        <Route path="/careers" element={<CareersPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Page><HomePage /></Page>} />
+          <Route path="/services" element={<Page><ServicesPage /></Page>} />
+          <Route path="/products" element={<Page><ProductsPage /></Page>} />
+          <Route path="/industries" element={<Page><IndustriesHub /></Page>} />
+          <Route path="/industries/:slug" element={<Page><IndustryPage /></Page>} />
+          <Route path="/about" element={<Page><AboutPage /></Page>} />
+          <Route path="/case-studies" element={<Page><CaseStudiesPage /></Page>} />
+          <Route path="/blog" element={<Page><BlogPage /></Page>} />
+          <Route path="/tech-stack" element={<Page><TechStackPage /></Page>} />
+          <Route path="/careers" element={<Page><CareersPage /></Page>} />
+          <Route path="/contact" element={<Page><ContactPage /></Page>} />
+          <Route path="*" element={<Page><NotFound /></Page>} />
+        </Routes>
+      </AnimatePresence>
       <Footer />
-    </div>
+    </MotionConfig>
   );
 }
 

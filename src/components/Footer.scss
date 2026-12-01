@@ -1,0 +1,121 @@
+.ftr {
+  background: var(--ink);
+  color: #c6cbd8;
+  padding-top: clamp(64px, 9vw, 112px);
+  overflow: hidden;
+
+  &__top {
+    display: grid;
+    gap: 48px;
+
+    @media (min-width: 900px) {
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 64px;
+    }
+  }
+
+  &__blurb {
+    margin-top: 18px;
+    max-width: 38ch;
+    color: #9aa3b8;
+    font-size: 16px;
+  }
+
+  &__sign {
+    margin-top: 16px;
+    color: var(--yellow);
+    font-size: 18px;
+  }
+
+  &__cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 24px;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__h {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #737d94;
+    margin-bottom: 14px;
+
+    &--gap {
+      margin-top: 28px;
+    }
+  }
+
+  &__a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 0;
+    font-size: 15.5px;
+    color: #dfe3ec;
+    transition: color 0.2s, transform 0.3s var(--ease);
+    word-break: break-word;
+
+    &:hover {
+      color: var(--yellow);
+      transform: translateX(3px);
+    }
+  }
+
+  &__big {
+    margin-top: clamp(48px, 8vw, 96px);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(64px, 17.5vw, 248px);
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
+    user-select: none;
+    text-align: center;
+    margin-inline: -2%;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    padding: 28px 0 32px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13.5px;
+    color: #7f889d;
+  }
+
+  &__addr {
+    flex: 1;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__social {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+  }
+}

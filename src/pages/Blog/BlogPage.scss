@@ -1,0 +1,63 @@
+.jr {
+  &__list {
+    margin-top: 24px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  &__item {
+    --c: var(--blue);
+    display: grid;
+    gap: 8px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line-strong);
+
+    @media (min-width: 820px) {
+      grid-template-columns: 180px 1fr auto;
+      gap: 32px;
+      align-items: baseline;
+    }
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--f-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--c);
+  }
+
+  &__title {
+    font-size: clamp(21px, 2.2vw, 28px);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  &__state {
+    color: var(--faint);
+    font-size: 17px;
+  }
+
+  &__ask {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+
+    .btn-row {
+      margin-top: 10px;
+    }
+  }
+}
