@@ -1,20 +1,22 @@
 {
   "files": {
     "main.css": "/static/css/main.afba1220.css",
-    "main.js": "/static/js/main.0773b9e7.js",
+    "main.js": "/static/js/main.7c5da948.js",
     "static/js/453.7640cc4b.chunk.js": "/static/js/453.7640cc4b.chunk.js",
     "static/media/findicus_logo.png": "/static/media/findicus_logo.11bab46a3b6cebcdce9f.png",
     "static/media/pitchiton_logo.png": "/static/media/pitchiton_logo.b39db0c75b09202c3ce6.png",
+    "static/media/oramil_logo.png": "/static/media/oramil_logo.8454c5a8eb401ea4e3d6.png",
     "static/media/coducer_logo.png": "/static/media/coducer_logo.81fc949bb2871cf4d335.png",
+    "static/media/eagle_cctv_logo.png": "/static/media/eagle_cctv_logo.ffdb3213a182f5ab60e6.png",
     "static/media/broadridge_logo.png": "/static/media/broadridge_logo.c63b34fd0a176d156817.png",
     "static/media/vigno_inc_logo.png": "/static/media/vigno_inc_logo.7140d9031234cf4bc654.png",
     "index.html": "/index.html",
     "main.afba1220.css.map": "/static/css/main.afba1220.css.map",
-    "main.0773b9e7.js.map": "/static/js/main.0773b9e7.js.map",
+    "main.7c5da948.js.map": "/static/js/main.7c5da948.js.map",
     "453.7640cc4b.chunk.js.map": "/static/js/453.7640cc4b.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.afba1220.css",
-    "static/js/main.0773b9e7.js"
+    "static/js/main.7c5da948.js"
   ]
 }
