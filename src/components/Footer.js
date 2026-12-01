@@ -22,6 +22,7 @@ const Watermark = () => {
   const reduce = useReducedMotion();
   const [box, setBox] = useState(null);
   const [spot, setSpot] = useState(null);
+  const [drawn, setDrawn] = useState(false); // drop the dash pattern once drawn
   // line weights are in screen px; scale them down a little on small screens
   const [k, setK] = useState(1);
 
@@ -47,7 +48,7 @@ const Watermark = () => {
       ctx.font = `700 ${FONT_SIZE}px Kalam`;
       if ("letterSpacing" in ctx) ctx.letterSpacing = `${FONT_SIZE * LETTER_SPACING}px`;
       const m = ctx.measureText(WORD);
-      const pad = 3;
+      const pad = 8; // room for the outer line, which sits ~5px outside the letters
       const hasInk = m.actualBoundingBoxAscent > 0;
       const left = "letterSpacing" in ctx && hasInk ? -m.actualBoundingBoxLeft : b.x;
       const right = "letterSpacing" in ctx && hasInk ? m.actualBoundingBoxRight : b.x + b.width;
@@ -102,7 +103,7 @@ const Watermark = () => {
     });
   };
 
-  const draw = !reduce && box;
+  const draw = !reduce && box && !drawn;
   const common = {
     x: 0,
     y: 0,
@@ -148,7 +149,7 @@ const Watermark = () => {
           <stop offset="1" stopColor="#fff" stopOpacity="0.4" />
         </linearGradient>
         <mask id="ftr-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">
-          {box && <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="url(#ftr-fade)" />}
+          {box && <rect x={box.x - 40} y={box.y - 40} width={box.w + 80} height={box.h + 80} fill="url(#ftr-fade)" />}
         </mask>
         {/* halftone dots inside the letters */}
         <pattern id="ftr-dots" patternUnits="userSpaceOnUse" width="9" height="9">
@@ -184,6 +185,7 @@ const Watermark = () => {
         initial={false}
         animate={draw ? { strokeDashoffset: inView ? 0 : 1400 } : undefined}
         transition={{ duration: 2.6, ease: [0.65, 0, 0.35, 1], delay: 0.15 }}
+        onAnimationComplete={() => inView && setDrawn(true)}
       >
         {WORD}
       </motion.text>
