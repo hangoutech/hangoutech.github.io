@@ -5,6 +5,8 @@ import pitchiton from "../assets/logos/pitchiton_logo.png";
 import vigno from "../assets/logos/vigno_inc_logo.png";
 import broadridge from "../assets/logos/broadridge_logo.png";
 import indiesprit from "../assets/logos/indiesprit_logo.jpeg";
+import oramil from "../assets/logos/oramil_logo.png";
+import eagleCctv from "../assets/logos/eagle_cctv_logo.png";
 
 export const CONTACT = {
   phone: "+91 96983 38807",
@@ -24,6 +26,8 @@ export const CLIENTS = [
   { name: "Vigno Inc", logo: vigno },
   { name: "Broadridge", logo: broadridge },
   { name: "Indiesprit", logo: indiesprit },
+  { name: "Oramil Foods", logo: oramil },
+  { name: "Eagle CCTV", logo: eagleCctv },
 ];
 
 export const STATS = [
