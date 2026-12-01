@@ -28,6 +28,7 @@ function useSmoothScroll() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    window.__lenis = lenis; // lets overlays (the menu drawer) pause smooth scroll
     let id;
     const raf = (t) => {
       lenis.raf(t);
@@ -38,6 +39,7 @@ function useSmoothScroll() {
       cancelAnimationFrame(id);
       lenis.destroy();
       lenis = null;
+      window.__lenis = null;
     };
   }, []);
 }

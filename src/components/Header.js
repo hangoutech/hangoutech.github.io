@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowRight, FiArrowUpRight, FiChevronDown, FiMail, FiPhone } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiChevronDown, FiMail, FiPhone, FiX } from "react-icons/fi";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import logo from "../assets/logos/hangotech-logo.png";
 import { INDUSTRIES, SERVICES, CONTACT } from "../data/site";
@@ -20,7 +20,7 @@ const SERVICE_COLORS = ["var(--blue)", "var(--red)", "var(--yellow)", "var(--gre
 const MENUS = {
   services: {
     label: "Services",
-    items: SERVICES.map((s, i) => ({ to: `/services#${s.slug}`, title: s.title, sub: s.points.slice(0, 2).join(" · "), color: SERVICE_COLORS[i] })),
+    items: SERVICES.map((s, i) => ({ to: `/services#${s.slug}`, title: s.title, sub: s.points.slice(0, 2).join(" · "), color: SERVICE_COLORS[i], tag: s.tag })),
     footer: { to: "/services", label: "All services & ways to work with us" },
   },
   industries: {
@@ -116,7 +116,10 @@ const MobileGroup = ({ id, expanded, setExpanded }) => {
         aria-controls={`mnav-${id}`}
         onClick={() => setExpanded(isOpen ? null : id)}
       >
-        {menu.label}
+        <span>
+          {menu.label}
+          <span className="mnav__count">{menu.items.length}</span>
+        </span>
         <span className="mnav__plus" aria-hidden="true" />
       </button>
       <AnimatePresence initial={false}>
@@ -134,7 +137,8 @@ const MobileGroup = ({ id, expanded, setExpanded }) => {
                 <li key={it.title}>
                   <Link to={it.to} className="mnav__sub-link">
                     <span className="mnav__sub-dot" style={{ background: it.color }} />
-                    {it.title}
+                    <span className="mnav__sub-title">{it.title}</span>
+                    {it.tag && <span className="mnav__tag">{it.tag}</span>}
                   </Link>
                 </li>
               ))}
@@ -156,6 +160,10 @@ const Header = () => {
   const [expanded, setExpanded] = useState(null);
   const location = useLocation();
   const navRef = useRef(null);
+  const burgerRef = useRef(null);
+  const drawerRef = useRef(null);
+  const closeRef = useRef(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -169,6 +177,36 @@ const Header = () => {
     setMobile(false);
     setExpanded(null);
   }, [location.pathname, location.hash]);
+
+  // Lock page scroll (incl. Lenis) while the drawer is open; move focus in, and
+  // hand it back to the menu button when it closes.
+  useEffect(() => {
+    const lenis = window.__lenis;
+    if (mobile) {
+      wasOpen.current = true;
+      if (lenis) lenis.stop();
+      requestAnimationFrame(() => closeRef.current && closeRef.current.focus({ preventScroll: true }));
+    } else {
+      if (lenis) lenis.start();
+      if (wasOpen.current && burgerRef.current) burgerRef.current.focus({ preventScroll: true });
+      wasOpen.current = false;
+    }
+  }, [mobile]);
+
+  const trapFocus = (e) => {
+    if (e.key !== "Tab" || !drawerRef.current) return;
+    const items = drawerRef.current.querySelectorAll('a[href], button:not([disabled])');
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   useEffect(() => {
     document.documentElement.style.overflow = mobile ? "hidden" : "";
@@ -210,6 +248,7 @@ const Header = () => {
             Start a project
           </Link>
           <button
+            ref={burgerRef}
             className={`burger ${mobile ? "is-open" : ""}`}
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
@@ -225,31 +264,55 @@ const Header = () => {
       <AnimatePresence>
         {mobile && (
           <motion.div
+            key="backdrop"
+            className="mnav-backdrop"
+            aria-hidden="true"
+            onClick={() => setMobile(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          />
+        )}
+        {mobile && (
+          <motion.aside
+            key="drawer"
             id="mobile-menu"
+            ref={drawerRef}
             className="mnav"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease: EASE }}
+            onKeyDown={trapFocus}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.5, ease: EASE }}
           >
-            <div className="mnav__inner">
+            <div className="mnav__head">
+              <Link to="/" className="mnav__brand" aria-label="Hangoutech home">
+                <Wordmark light />
+              </Link>
+              <button ref={closeRef} className="mnav__close" aria-label="Close menu" onClick={() => setMobile(false)}>
+                <FiX aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mnav__body" data-lenis-prevent>
               <nav className="mnav__list" aria-label="Mobile">
                 {MOBILE_MAIN.map((l, i) => (
                   <motion.div
                     key={l.to || l.menu}
                     className="mnav__row"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: EASE, delay: 0.15 + i * 0.045 }}
+                    initial={{ opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.45, ease: EASE, delay: 0.12 + i * 0.04 }}
                   >
                     {l.menu ? (
                       <MobileGroup id={l.menu} expanded={expanded} setExpanded={setExpanded} />
                     ) : (
                       <NavLink to={l.to} end={l.to === "/"} className="mnav__link">
-                        {l.label}
+                        <span>{l.label}</span>
                         <FiArrowRight className="mnav__go" aria-hidden="true" />
                       </NavLink>
                     )}
@@ -261,46 +324,45 @@ const Header = () => {
                 className="mnav__more"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.45 }}
+                transition={{ delay: 0.4 }}
               >
-                {MOBILE_MORE.map((l) => (
-                  <NavLink key={l.to} to={l.to} className="mnav__more-link">
-                    {l.label}
-                  </NavLink>
-                ))}
-              </motion.div>
-
-              <motion.div
-                className="mnav__foot"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.5, ease: EASE }}
-              >
-                <Link to="/contact" className="btn btn--light mnav__cta">
-                  Start a project <FiArrowRight aria-hidden="true" />
-                </Link>
-                <div className="mnav__contact">
-                  <a href={CONTACT.phoneHref}>
-                    <FiPhone aria-hidden="true" /> {CONTACT.phone}
-                  </a>
-                  <a href={`mailto:${CONTACT.email}`}>
-                    <FiMail aria-hidden="true" /> {CONTACT.email}
-                  </a>
-                </div>
-                <div className="mnav__bottom">
-                  <p className="hand mnav__note">we reply within a day ✌</p>
-                  <div className="mnav__socials">
-                    <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Hangoutech on Instagram">
-                      <FaInstagram />
-                    </a>
-                    <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Hangoutech on LinkedIn">
-                      <FaLinkedinIn />
-                    </a>
-                  </div>
+                <span className="mnav__label">More</span>
+                <div className="mnav__more-list">
+                  {MOBILE_MORE.map((l) => (
+                    <NavLink key={l.to} to={l.to} className="mnav__more-link">
+                      {l.label}
+                    </NavLink>
+                  ))}
                 </div>
               </motion.div>
             </div>
-          </motion.div>
+
+            <motion.div
+              className="mnav__foot"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.5, ease: EASE }}
+            >
+              <Link to="/contact" className="btn btn--light mnav__cta">
+                Start a project <FiArrowRight aria-hidden="true" />
+              </Link>
+              <div className="mnav__quick">
+                <a href={CONTACT.phoneHref} className="mnav__chip">
+                  <FiPhone aria-hidden="true" /> Call
+                </a>
+                <a href={`mailto:${CONTACT.email}`} className="mnav__chip">
+                  <FiMail aria-hidden="true" /> Email
+                </a>
+                <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="mnav__chip mnav__chip--icon" aria-label="Hangoutech on Instagram">
+                  <FaInstagram aria-hidden="true" />
+                </a>
+                <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="mnav__chip mnav__chip--icon" aria-label="Hangoutech on LinkedIn">
+                  <FaLinkedinIn aria-hidden="true" />
+                </a>
+              </div>
+              <p className="hand mnav__note">a real person replies, usually the same day ✌</p>
+            </motion.div>
+          </motion.aside>
         )}
       </AnimatePresence>
     </header>
