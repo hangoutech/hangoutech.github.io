@@ -35,6 +35,12 @@
     @media (min-width: 640px) {
       grid-template-columns: repeat(3, 1fr);
     }
+
+    @media (max-width: 639px) {
+      > :last-child {
+        grid-column: 1 / -1;
+      }
+    }
   }
 
   &__h {
@@ -59,7 +65,7 @@
     font-size: 15.5px;
     color: #dfe3ec;
     transition: color 0.2s, transform 0.3s var(--ease);
-    word-break: break-word;
+    overflow-wrap: anywhere;
 
     &:hover {
       color: var(--yellow);
@@ -67,19 +73,24 @@
     }
   }
 
-  &__big {
-    margin-top: clamp(48px, 8vw, 96px);
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-size: clamp(64px, 17.5vw, 248px);
-    letter-spacing: -0.06em;
-    line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
-    white-space: nowrap;
+  &__mark {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: clamp(40px, 6vw, 80px);
+    overflow: visible;
     user-select: none;
-    text-align: center;
-    margin-inline: -2%;
+    touch-action: pan-y;
+  }
+
+  &__mark-spot {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+
+    &.is-on {
+      opacity: 1;
+    }
   }
 
   &__bottom {
@@ -96,6 +107,11 @@
 
   &__addr {
     flex: 1;
+
+    @media (max-width: 639px) {
+      flex-basis: 100%;
+      order: -1;
+    }
   }
 
   &__socials {

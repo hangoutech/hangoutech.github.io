@@ -1,10 +1,112 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa6";
 import { Wordmark } from "./Header";
 import { CONTACT, INDUSTRIES, PRODUCTS } from "../data/site";
 import "./Footer.scss";
+
+/* Outline wordmark sized to the exact width of the content column, so it is
+   always optically centred. Draws itself in once, fades downward like a
+   watermark, and a soft spotlight follows the pointer. */
+const Watermark = () => {
+  const svgRef = useRef(null);
+  const textRef = useRef(null);
+  const inView = useInView(svgRef, { once: true, margin: "0px 0px -15% 0px" });
+  const reduce = useReducedMotion();
+  const [box, setBox] = useState(null);
+  const [spot, setSpot] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    const measure = () => {
+      if (!alive || !textRef.current) return;
+      const b = textRef.current.getBBox();
+      if (b.width) setBox({ x: b.x, y: b.y, w: b.width, h: b.height });
+    };
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const onMove = (e) => {
+    if (!box || !svgRef.current) return;
+    const r = svgRef.current.getBoundingClientRect();
+    setSpot({
+      x: box.x + ((e.clientX - r.left) / r.width) * box.w,
+      y: box.y + ((e.clientY - r.top) / r.height) * box.h,
+    });
+  };
+
+  const draw = !reduce && box;
+  const common = {
+    x: 0,
+    y: 0,
+    fontFamily: "'Instrument Serif', Georgia, serif",
+    fontStyle: "italic",
+    fontWeight: 400,
+    fontSize: 200,
+    letterSpacing: "-0.01em",
+    fill: "none",
+    vectorEffect: "non-scaling-stroke",
+  };
+
+  return (
+    <svg
+      ref={svgRef}
+      className="ftr__mark"
+      viewBox={box ? `${box.x} ${box.y} ${box.w} ${box.h}` : "0 -160 1000 200"}
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      focusable="false"
+      onPointerMove={onMove}
+      onPointerLeave={() => setSpot(null)}
+      style={{ visibility: box ? "visible" : "hidden" }}
+    >
+      <defs>
+        <linearGradient id="ftr-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.42" />
+          <stop offset="0.7" stopColor="#fff" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.06" />
+        </linearGradient>
+        <radialGradient
+          id="ftr-spot"
+          gradientUnits="userSpaceOnUse"
+          cx={spot ? spot.x : 0}
+          cy={spot ? spot.y : 0}
+          r={box ? box.w * 0.16 : 160}
+        >
+          <stop offset="0" stopColor="var(--yellow)" stopOpacity="1" />
+          <stop offset="1" stopColor="var(--yellow)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <motion.text
+        ref={textRef}
+        {...common}
+        stroke="url(#ftr-fade)"
+        strokeWidth="1"
+        strokeDasharray={draw ? 1800 : undefined}
+        initial={false}
+        animate={draw ? { strokeDashoffset: inView ? 0 : 1800 } : undefined}
+        transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1] }}
+      >
+        hangoutech
+      </motion.text>
+      <text
+        {...common}
+        className={`ftr__mark-spot ${spot ? "is-on" : ""}`}
+        stroke="url(#ftr-spot)"
+        strokeWidth="1.5"
+      >
+        hangoutech
+      </text>
+    </svg>
+  );
+};
 
 const Footer = () => (
   <footer className="ftr">
@@ -54,7 +156,7 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="ftr__big" aria-hidden="true">hangoutech</div>
+      <Watermark />
 
       <div className="ftr__bottom">
         <span>© {new Date().getFullYear()} Hangoutech Private Limited</span>
