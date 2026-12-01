@@ -10,6 +10,10 @@ import "./Footer.scss";
 /* Outline wordmark sized to the exact width of the content column, so it is
    always optically centred. Draws itself in once, fades downward like a
    watermark, and a soft spotlight follows the pointer. */
+const WORD = "hangoutech";
+const FONT_SIZE = 200;
+const LETTER_SPACING = -0.01; // em
+
 const Watermark = () => {
   const svgRef = useRef(null);
   const textRef = useRef(null);
@@ -20,10 +24,23 @@ const Watermark = () => {
 
   useEffect(() => {
     let alive = true;
+    // Fit the viewBox to the ink of the letters (not the font's line box), so
+    // there is no dead space above the ascenders or below the "g".
     const measure = () => {
       if (!alive || !textRef.current) return;
       const b = textRef.current.getBBox();
-      if (b.width) setBox({ x: b.x, y: b.y, w: b.width, h: b.height });
+      if (!b.width) return;
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = `italic 400 ${FONT_SIZE}px "Instrument Serif"`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = `${FONT_SIZE * LETTER_SPACING}px`;
+      const m = ctx.measureText(WORD);
+      const pad = 3;
+      const hasInk = m.actualBoundingBoxAscent > 0;
+      const left = "letterSpacing" in ctx && hasInk ? -m.actualBoundingBoxLeft : b.x;
+      const right = "letterSpacing" in ctx && hasInk ? m.actualBoundingBoxRight : b.x + b.width;
+      const top = hasInk ? -m.actualBoundingBoxAscent : b.y;
+      const bottom = hasInk ? m.actualBoundingBoxDescent : b.y + b.height;
+      setBox({ x: left - pad, y: top - pad, w: right - left + pad * 2, h: bottom - top + pad * 2 });
     };
     measure();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
@@ -48,8 +65,8 @@ const Watermark = () => {
     fontFamily: "'Instrument Serif', Georgia, serif",
     fontStyle: "italic",
     fontWeight: 400,
-    fontSize: 200,
-    letterSpacing: "-0.01em",
+    fontSize: FONT_SIZE,
+    letterSpacing: `${LETTER_SPACING}em`,
     fill: "none",
     vectorEffect: "non-scaling-stroke",
   };
@@ -67,11 +84,29 @@ const Watermark = () => {
       style={{ visibility: box ? "visible" : "hidden" }}
     >
       <defs>
-        <linearGradient id="ftr-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.42" />
-          <stop offset="0.7" stopColor="#fff" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.06" />
+        {/* the four logo colours, left to right */}
+        <linearGradient
+          id="ftr-brand"
+          gradientUnits="userSpaceOnUse"
+          x1={box ? box.x : 0}
+          x2={box ? box.x + box.w : 1000}
+          y1="0"
+          y2="0"
+        >
+          <stop offset="0" stopColor="#dc3d2e" />
+          <stop offset="0.36" stopColor="#4f7cf0" />
+          <stop offset="0.66" stopColor="#f6a821" />
+          <stop offset="1" stopColor="#2fb066" />
         </linearGradient>
+        {/* watermark fade, top to bottom */}
+        <linearGradient id="ftr-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.6" stopColor="#fff" stopOpacity="0.8" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.4" />
+        </linearGradient>
+        <mask id="ftr-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">
+          {box && <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="url(#ftr-fade)" />}
+        </mask>
         <radialGradient
           id="ftr-spot"
           gradientUnits="userSpaceOnUse"
@@ -79,22 +114,24 @@ const Watermark = () => {
           cy={spot ? spot.y : 0}
           r={box ? box.w * 0.16 : 160}
         >
-          <stop offset="0" stopColor="var(--yellow)" stopOpacity="1" />
-          <stop offset="1" stopColor="var(--yellow)" stopOpacity="0" />
+          <stop offset="0" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
       </defs>
 
       <motion.text
         ref={textRef}
         {...common}
-        stroke="url(#ftr-fade)"
-        strokeWidth="1"
+        stroke="url(#ftr-brand)"
+        strokeOpacity="1"
+        strokeWidth="1.75"
+        mask="url(#ftr-mask)"
         strokeDasharray={draw ? 1800 : undefined}
         initial={false}
         animate={draw ? { strokeDashoffset: inView ? 0 : 1800 } : undefined}
         transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1] }}
       >
-        hangoutech
+        {WORD}
       </motion.text>
       <text
         {...common}
@@ -102,7 +139,7 @@ const Watermark = () => {
         stroke="url(#ftr-spot)"
         strokeWidth="1.5"
       >
-        hangoutech
+        {WORD}
       </text>
     </svg>
   );
