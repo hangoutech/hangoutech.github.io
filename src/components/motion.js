@@ -127,7 +127,9 @@ export const Scribble = ({ shape = "underline", color = "var(--blue)", width = 3
   );
 };
 
-/* Counts up once visible. Accepts "20+", "3.2x", "75%". */
+/* Counts up once visible. Accepts "20+", "3.2x", "75%".
+   The real value is always in the DOM (search engines don't scroll, so they'd
+   otherwise read "0%"); the count-up is an overlay shown only while it runs. */
 export const Counter = ({ value, duration = 1.6 }) => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
@@ -137,7 +139,7 @@ export const Counter = ({ value, duration = 1.6 }) => {
   const target = match ? parseFloat(match[2]) : 0;
   const suffix = match ? match[3] : "";
   const decimals = match && match[2].includes(".") ? match[2].split(".")[1].length : 0;
-  const [display, setDisplay] = useState(reduce ? target : 0);
+  const [display, setDisplay] = useState(null); // null = not animating
 
   useEffect(() => {
     if (!inView || reduce || !match) return;
@@ -145,17 +147,24 @@ export const Counter = ({ value, duration = 1.6 }) => {
       duration,
       ease: EASE,
       onUpdate: (v) => setDisplay(v),
+      onComplete: () => setDisplay(null),
     });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
   if (!match) return <span>{value}</span>;
+  const counting = display !== null;
   return (
-    <span ref={ref} aria-label={String(value)}>
-      {prefix}
-      {display.toFixed(decimals)}
-      {suffix}
+    <span ref={ref} className="counter">
+      <span className={counting ? "counter__real is-hidden" : "counter__real"}>{value}</span>
+      {counting && (
+        <span className="counter__anim" aria-hidden="true">
+          {prefix}
+          {display.toFixed(decimals)}
+          {suffix}
+        </span>
+      )}
     </span>
   );
 };

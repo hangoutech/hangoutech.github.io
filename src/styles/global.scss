@@ -446,6 +446,23 @@ textarea {
 
 /* ── Utility ── */
 
+/* ── Counter (see motion.js) ── */
+
+.counter {
+  position: relative;
+  display: inline-block;
+
+  &__real.is-hidden {
+    visibility: hidden;
+  }
+
+  &__anim {
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+  }
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
