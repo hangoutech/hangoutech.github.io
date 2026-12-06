@@ -7,11 +7,14 @@ import { Reveal, Stagger, StaggerItem } from "../../components/motion";
 import { GaadiMock } from "../../components/Mocks";
 import CtaBand from "../../components/CtaBand";
 import NotFound from "../NotFound";
+import { PostRow } from "../Blog/BlogPost";
+import { postsForIndustry } from "../../data/blog";
 import healthcare from "../../data/industries/healthcare";
 import edtech from "../../data/industries/edtech";
 import logistics from "../../data/industries/logistics";
 import retail from "../../data/industries/retail-d2c";
 import agriculture from "../../data/industries/agriculture";
+import "../Blog/BlogPage.scss";
 import "./IndustryPage.scss";
 
 const DATA = { healthcare, edtech, logistics, "retail-d2c": retail, agriculture };
@@ -20,6 +23,9 @@ const IndustryPage = () => {
   const { slug } = useParams();
   const data = DATA[slug];
   if (!data) return <NotFound />;
+
+  // Series posts sort first, so the healthcare page leads with the clinic queue guide.
+  const posts = postsForIndustry(slug).slice(0, 4);
 
   const { meta, hero, painPoints, appTypes, segments, services, techStack, process: steps, faqs, accentColor } = data;
 
@@ -235,6 +241,29 @@ const IndustryPage = () => {
           </Reveal>
         </div>
       </section>
+
+      {posts.length > 0 && (
+        <section className="sec--tight">
+          <div className="wrap">
+            <div className="sec-head">
+              <Reveal as="p" className="eyebrow">From the journal</Reveal>
+              <Reveal as="h2" className="display-2" delay={0.05}>
+                Short guides, written from real projects.
+              </Reveal>
+            </div>
+            <Stagger as="ul" className="jr__list" gap={0.06}>
+              {posts.map((p) => (
+                <PostRow key={p.slug} post={p} />
+              ))}
+            </Stagger>
+            <Reveal className="ind__journal-more">
+              <Link to="/blog" className="text-link">
+                All journal posts <FiArrowRight aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <CtaBand title="Ready when you are. Let's talk." />
     </div>

@@ -1,74 +1,118 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { FiArrowRight } from "react-icons/fi";
 import { PageHero } from "../../components/Shared";
-import { Stagger, StaggerItem, Reveal } from "../../components/motion";
-import { CONTACT } from "../../data/site";
+import { Stagger, Reveal } from "../../components/motion";
+import { CONTACT, INDUSTRIES } from "../../data/site";
+import { POSTS, SERIES } from "../../data/blog";
+import { PostRow } from "./BlogPost";
 import "./BlogPage.scss";
 
-const DRAFTS = [
-  { tag: "Healthcare", color: "var(--red)", title: "How to choose the right HMS for your hospital" },
-  { tag: "EdTech", color: "var(--yellow)", title: "Building a live-class platform for 500+ concurrent students: the architecture decisions we made" },
-  { tag: "Products", color: "#F06A1F", title: "What building Gaadi Tracker taught us about offline-first apps in India" },
-  { tag: "Retail & D2C", color: "var(--plum)", title: "Why your D2C cart abandonment is above 70%, and how to fix it" },
-  { tag: "Healthcare", color: "var(--red)", title: "Patient portal or HMS: which does your clinic need first?" },
-  { tag: "Products", color: "#2F4BA8", title: "Designing trust: KYC and OTP handovers in DostXpress" },
-  { tag: "Logistics", color: "var(--blue)", title: "GPS hardware vs SaaS: what Indian fleet operators should know" },
-];
+const QUEUE = SERIES["clinic-queue"];
+const queuePosts = POSTS.filter((p) => p.series === "clinic-queue");
+const [queueGuide, ...queueRest] = queuePosts;
 
-const BlogPage = () => (
-  <>
-    <Helmet>
-      <title>Journal | Hangoutech</title>
-      <meta
-        name="description"
-        content="Notes from building industry-specific software and our own products: guides for healthcare, EdTech, logistics and D2C operators and founders."
+const BlogPage = () => {
+  const [filter, setFilter] = useState("all");
+  const shown = POSTS.filter((p) => !p.series && (filter === "all" || p.industry === filter));
+
+  return (
+    <>
+      <Helmet>
+        <title>Journal | Hangoutech</title>
+        <meta
+          name="description"
+          content="Plain-English guides for clinics, coaching centres, fleet owners, D2C brands and FPOs: clinic queues, fees, fleet costs, cart abandonment and more."
+        />
+        <link rel="canonical" href="https://hangoutech.com/blog" />
+      </Helmet>
+
+      <PageHero
+        eyebrow="Journal"
+        title="Notes from the workbench."
+        lede="Short, practical guides from real projects and from running our own products. Written for operators and founders, not for search engines."
+        note={`${POSTS.length} posts across ${INDUSTRIES.length} industries`}
       />
-      <link rel="canonical" href="https://hangoutech.com/blog" />
-    </Helmet>
 
-    <PageHero
-      eyebrow="Journal"
-      title="Notes from the workbench."
-      lede="Practical write-ups from real projects and from running our own products. Written for operators and founders, not for search engines."
-      note="first posts are being written right now"
-    />
+      {queueGuide && (
+        <section className="sec--tight jr__series">
+          <div className="wrap">
+            <Reveal as="p" className="eyebrow">Series</Reveal>
+            <Reveal as="h2" className="display-3" delay={0.05}>
+              {QUEUE.title}
+            </Reveal>
+            <Reveal as="p" className="lede" delay={0.1}>
+              {QUEUE.blurb}
+            </Reveal>
 
-    <section className="sec--tight">
-      <div className="wrap">
-        <Reveal as="p" className="eyebrow">In draft</Reveal>
-        <Stagger as="ul" className="jr__list" gap={0.06}>
-          {DRAFTS.map((d) => (
-            <StaggerItem as="li" key={d.title} className="jr__item" style={{ "--c": d.color }}>
+            <Reveal className="jr__feature" style={{ "--c": queueGuide.color }}>
               <span className="jr__tag">
                 <span className="jr__dot" />
-                {d.tag}
+                Start here · {queueGuide.readMins} min read
               </span>
-              <h2 className="jr__title">{d.title}</h2>
-              <span className="jr__state hand">drafting…</span>
-            </StaggerItem>
-          ))}
-        </Stagger>
+              <Link to={queueGuide.path} className="jr__link">
+                <h3 className="jr__feature-title">{queueGuide.title}</h3>
+                <p className="jr__hook">{queueGuide.hook}</p>
+              </Link>
+              <Link to={queueGuide.path} className="text-link">
+                Read the guide <FiArrowRight aria-hidden="true" />
+              </Link>
+            </Reveal>
 
-        <Reveal className="jr__ask">
-          <h2 className="display-3">Want us to write about something?</h2>
-          <p className="lede">
-            If there's a question you keep asking about software for your industry, send it over. The best posts start
-            as real questions.
-          </p>
-          <div className="btn-row">
-            <a href={`mailto:${CONTACT.email}?subject=Journal topic idea`} className="btn">
-              Suggest a topic <FiArrowRight aria-hidden="true" />
-            </a>
-            <Link to="/case-studies" className="btn btn--ghost">
-              Read our case studies
-            </Link>
+            <Stagger as="ul" className="jr__list" gap={0.06}>
+              {queueRest.map((p) => (
+                <PostRow key={p.slug} post={p} />
+              ))}
+            </Stagger>
           </div>
-        </Reveal>
-      </div>
-    </section>
-  </>
-);
+        </section>
+      )}
+
+      <section className="sec--tight">
+        <div className="wrap">
+          <Reveal as="h2" className="display-3">By industry</Reveal>
+          <div className="chip-row jr__filters" role="group" aria-label="Filter posts by industry">
+            {[{ key: "all", title: "All" }, ...INDUSTRIES].map((i) => (
+              <button
+                key={i.key}
+                type="button"
+                className={`chip jr__filter ${filter === i.key ? "is-on" : ""}`}
+                aria-pressed={filter === i.key}
+                onClick={() => setFilter(i.key)}
+                style={i.color ? { "--c": i.color } : undefined}
+              >
+                {i.color && <span className="jr__dot" />}
+                {i.title}
+              </button>
+            ))}
+          </div>
+
+          <Stagger as="ul" className="jr__list" gap={0.04} key={filter}>
+            {shown.map((p) => (
+              <PostRow key={p.slug} post={p} />
+            ))}
+          </Stagger>
+
+          <Reveal className="jr__ask">
+            <h2 className="display-3">Want us to write about something?</h2>
+            <p className="lede">
+              If there's a question you keep asking about software for your industry, send it over. The best posts start
+              as real questions.
+            </p>
+            <div className="btn-row">
+              <a href={`mailto:${CONTACT.email}?subject=Journal topic idea`} className="btn">
+                Suggest a topic <FiArrowRight aria-hidden="true" />
+              </a>
+              <Link to="/case-studies" className="btn btn--ghost">
+                Read our case studies
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+};
 
 export default BlogPage;

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowRight, FiCheck, FiMail, FiPhone, FiMapPin } from "react-icons/fi";
@@ -25,6 +25,22 @@ const INITIAL = {
   budget: "",
   message: "",
   source: "",
+};
+
+// Journal CTAs link here with ?industry=…&ask=…&from=<post slug> to start the form off.
+const ASK_STARTERS = {
+  "queue-visit": "I'd like a free clinic queue visit. Clinic name, area and number of doctors: ",
+  quote: "I'd like a rough quote. What we need: ",
+  consult: "I'd like a free 30-minute consultation. What we're trying to fix: ",
+};
+
+const initialFrom = (params) => {
+  const industry = params.get("industry");
+  return {
+    ...INITIAL,
+    industry: INDUSTRIES.includes(industry) ? industry : "",
+    message: ASK_STARTERS[params.get("ask")] || "",
+  };
 };
 
 const ChoiceGroup = ({ label, name, options, value, onChange, error, optional }) => (
@@ -60,7 +76,8 @@ const Field = ({ label, id, error, optional, children }) => (
 );
 
 const ContactPage = () => {
-  const [form, setForm] = useState(INITIAL);
+  const [params] = useSearchParams();
+  const [form, setForm] = useState(() => initialFrom(params));
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
   const [errors, setErrors] = useState({});
 
@@ -108,6 +125,7 @@ const ContactPage = () => {
           budget: form.budget || "Not specified",
           source: form.source || "Not specified",
           message: form.message,
+          ...(params.get("from") && { journal_post: params.get("from") }),
         }),
       });
       const data = await res.json();
