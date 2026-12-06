@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { EASE } from "./motion";
+import { splitPairs as pairs, splitRows as rows } from "./markdown";
 import "./Visuals.scss";
 
 /*
@@ -23,9 +24,6 @@ const Figure = ({ type, caption, children }) => (
     {caption && <figcaption className="vis__cap">{caption}</figcaption>}
   </motion.figure>
 );
-
-const pairs = (lines) => lines.map((l) => l.split("::").map((s) => s.trim()));
-const rows = (lines) => lines.map((l) => l.replace(/^\||\|$/g, "").split("|").map((s) => s.trim()));
 
 const Flow = ({ lines, caption }) => (
   <Figure type="flow" caption={caption}>
@@ -144,8 +142,6 @@ const Board = ({ lines, caption }) => {
 };
 
 const TYPES = { flow: Flow, compare: Compare, bars: Bars, chat: Chat, board: Board };
-
-export const isVisual = (type) => type in TYPES;
 
 const Visual = ({ type, caption, lines }) => {
   const C = TYPES[type];

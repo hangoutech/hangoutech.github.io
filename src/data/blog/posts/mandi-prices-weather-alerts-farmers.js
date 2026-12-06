@@ -10,6 +10,11 @@ const post = {
   },
   title: "Getting mandi prices and weather alerts to farmers on time",
   hook: "A price update that arrives after the sale is just news.",
+  faqs: [
+    { q: "How can farmers get mandi prices on time?", a: "Through morning alerts by WhatsApp, SMS or voice, for the markets they sell at and the crops they grow, before they decide whether to go to market." },
+    { q: "What makes a weather alert useful for farmers?", a: "It's local, arrives a day or two ahead, is in their language, and says what to do, like \"avoid spraying today\"." },
+    { q: "Which channel is best for alerts to farmers?", a: "Use more than one: WhatsApp for smartphone users, SMS for basic phones, and voice calls for farmers who prefer listening." },
+  ],
   body: `
 Two pieces of information can change a farmer's season: the price their crop will fetch, and what the weather will do next.
 

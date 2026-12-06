@@ -10,6 +10,11 @@ const post = {
   },
   title: "Patient portal or HMS: which does your clinic need first?",
   hook: "You have budget for one. Picking the wrong one first can cost you a year.",
+  faqs: [
+    { q: "What is the difference between an HMS and a patient portal?", a: "An HMS runs the inside of the clinic: records, billing, lab and pharmacy. A patient portal faces patients: booking, tokens, reports and payments on their phone." },
+    { q: "Should a small clinic get an HMS or a patient portal first?", a: "If most complaints come from staff, start with the HMS. If most come from patients, start with the portal. Many small clinics get the most value first from a digital queue plus digital records." },
+    { q: "Can an HMS and a patient portal work together?", a: "Yes, and they should share the same patient data. Check this before building the first one, so you don't end up with two versions of every patient." },
+  ],
   body: `
 Most clinic owners we speak with want two things. A system to run the clinic inside (an HMS or clinic management system). And something for patients outside (a portal or app for booking, reports and reminders).
 

@@ -11,6 +11,11 @@ const post = {
   },
   title: "Let patients wait at home, not in your waiting room",
   hook: "Nobody minds waiting. They mind waiting without knowing how long.",
+  faqs: [
+    { q: "How can patients wait at home for their turn at a clinic?", a: "Send each patient a WhatsApp link with their token and the token being seen now. The link updates live, and a \"you're close\" message tells them when to come in." },
+    { q: "When should a clinic send the \"you're close\" alert?", a: "Base it on tokens, not minutes. Three tokens away works when most patients live nearby; five or six suits patients travelling from further away." },
+    { q: "What about patients without smartphones?", a: "Keep the waiting-room display, send SMS as a backup, and let a family member receive the updates." },
+  ],
   body: `
 Think about the last time you waited at a bank or a government office. The wait was annoying. But what really got to you was not knowing. Is it 10 minutes or an hour? Can I step out? Will I miss my turn?
 

@@ -10,6 +10,11 @@ const post = {
   },
   title: "How to build a farmer app that farmers actually use",
   hook: "Most farmer apps get installed at a demo and never opened again.",
+  faqs: [
+    { q: "Why do farmers stop using agriculture apps?", a: "Often because the app needs good signal, isn't in their language, has complicated screens, or gives no clear reason to open it." },
+    { q: "What should a farmer app do first?", a: "Give one clear reason to open it, such as today's crop price, a buyer, payment status or a local weather alert." },
+    { q: "How do you build an app for villages with poor network?", a: "Make it offline-first: show the last data without signal, save entries on the phone, sync later and use little mobile data." },
+  ],
   body: `
 It happens often. An agri company or startup launches a farmer app. Field staff go village to village, install it on farmers' phones, and show them how it works. Installs look great.
 

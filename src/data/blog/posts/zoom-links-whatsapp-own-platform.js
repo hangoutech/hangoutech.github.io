@@ -10,6 +10,11 @@ const post = {
   },
   title: "Zoom links on WhatsApp aren't a course. When to get your own platform",
   hook: "If students ask \"sir, link please?\" every single day, you've outgrown your setup.",
+  faqs: [
+    { q: "When should a coaching centre move from Zoom and WhatsApp to its own platform?", a: "When admin starts eating teaching time: students keep asking for links, recordings are scattered, attendance is unclear and fees are chased by phone." },
+    { q: "What should a learning platform do first?", a: "One-tap access to class, automatic recordings, automatic attendance, fees paid inside the platform, and access only for students who have paid." },
+    { q: "Should I stop using WhatsApp with students?", a: "No. Keep WhatsApp for reminders and announcements, and let the platform be the classroom, library and fee book." },
+  ],
   body: `
 Almost every coaching centre and tutor in India started online the same way. A WhatsApp group. A Zoom or Google Meet link. A Google Form for tests. UPI for fees.
 

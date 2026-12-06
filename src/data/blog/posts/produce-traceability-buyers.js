@@ -10,6 +10,11 @@ const post = {
   },
   title: "Produce traceability: what buyers now ask for, and how to show it",
   hook: "\"Where did this come from?\" now wins or loses orders.",
+  faqs: [
+    { q: "What is traceability in agriculture?", a: "Being able to show where produce was grown, how it was grown, when it was harvested, how it was handled and where it went, usually linked by a batch number." },
+    { q: "Who asks for produce traceability?", a: "Exporters, large retailers, organic and premium buyers, and food processors." },
+    { q: "How do I start with produce traceability?", a: "Pick one crop and one buyer who values it, record farm data on phones at the source, link each step with a batch number, then add QR codes." },
+  ],
   body: `
 A few years ago, most buyers only asked about price and quality. Today, more of them also ask: *Which farm? Which batch? What was sprayed, and when? How was it stored?*
 

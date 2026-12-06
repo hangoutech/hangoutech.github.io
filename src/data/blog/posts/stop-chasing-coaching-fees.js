@@ -10,6 +10,11 @@ const post = {
   },
   title: "How coaching centres can stop chasing fees every month",
   hook: "You're not bad at follow-ups. You just don't have a system.",
+  faqs: [
+    { q: "How can a coaching centre collect fees on time?", a: "Give each student a clear fee plan, send one-tap payment links, automate WhatsApp reminders to parents, and link class access to payment with a grace period." },
+    { q: "Should class access stop if fees are unpaid?", a: "After a short grace period, pausing access is fair to students who pay on time. Let the owner override it for families who need more time." },
+    { q: "What is the best way to send fee reminders?", a: "On WhatsApp, to the parent as well as the student, before the due date, on the day, and a few days after, with the payment link in the message." },
+  ],
   body: `
 The first week of every month looks the same at many coaching centres. Someone opens the fee register. Calls start. "Sir, I'll pay by Friday." Friday comes. More calls.
 

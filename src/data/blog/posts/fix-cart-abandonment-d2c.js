@@ -10,6 +10,11 @@ const post = {
   },
   title: "Why your cart abandonment is above 70%, and how to fix it",
   hook: "Seven out of ten people who add to cart never pay. Most leave for small, fixable reasons.",
+  faqs: [
+    { q: "Why is cart abandonment so high on my D2C website?", a: "Common reasons are surprise shipping or COD fees, slow mobile pages, forced account creation, long checkouts, missing UPI or COD, and trust doubts." },
+    { q: "How can I reduce cart abandonment?", a: "Show all costs upfront, speed up mobile pages, allow phone-and-OTP checkout, offer UPI first, show reviews and a clear return policy, and send one or two WhatsApp reminders." },
+    { q: "What results can checkout fixes bring?", a: "For a beauty brand we worked with, cart abandonment fell from 78% to 41% in 60 days after a mobile-first rebuild and a shorter checkout." },
+  ],
   body: `
 You did the hard part. Someone found your brand, liked a product, and added it to the cart. Then they left.
 

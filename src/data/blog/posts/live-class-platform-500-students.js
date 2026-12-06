@@ -10,6 +10,11 @@ const post = {
   },
   title: "Live classes for 500+ students: the decisions that matter",
   hook: "Class starts at 7. At 7:02, half your students are stuck on a loading screen.",
+  faqs: [
+    { q: "How many students can join a live class on a custom platform?", a: "It depends on how it's built. The coaching platform we built handles 500 students in one live class." },
+    { q: "How do you make live classes work on weak mobile networks?", a: "Put clear audio first, keep the board or slides sharp, and reconnect students automatically when their network drops." },
+    { q: "What helps coaching centres keep their students?", a: "One-tap class access, recordings of every class, auto-graded tests, built-in fee payments, a parent view and a mobile app. For the centre we worked with, retention rose from 68% to 89%." },
+  ],
   body: `
 Running a live class for 30 students is easy. Any video tool works. Running one for 500, at the same minute, every evening, is a different job.
 

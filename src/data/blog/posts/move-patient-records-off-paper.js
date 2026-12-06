@@ -10,6 +10,11 @@ const post = {
   },
   title: "Moving patient records off paper: a step-by-step plan for small clinics",
   hook: "If your receptionist needs 10 minutes to find a file, the patient has already noticed.",
+  faqs: [
+    { q: "How can a small clinic go paperless?", a: "Record every new visit digitally from today, and bring old records in only when a patient returns, instead of scanning everything first." },
+    { q: "Do I need to scan all my old patient files?", a: "No. Digitise them gradually: when a patient returns, type in the key details and photograph important reports. Most active patients will be digital within a year." },
+    { q: "How do I keep digital patient records secure?", a: "Give every staff member their own login, limit who sees full medical history, keep a log of changes, back up daily, and don't share records on personal WhatsApp." },
+  ],
   body: `
 Paper files have served clinics well for decades. But you've probably felt the cracks. A file that can't be found. A prescription the doctor can't read three months later. A cupboard that's full, and a second one that's filling up.
 

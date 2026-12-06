@@ -17,6 +17,8 @@ import {
 } from "../../components/motion";
 import { GaadiMock, DostMock, ClinicMock, StoreMock, AgentMock, ErpMock, IotMock } from "../../components/Mocks";
 import CtaBand from "../../components/CtaBand";
+import { PostRow } from "../Blog/BlogPost";
+import { POSTS } from "../../data/blog";
 import {
   CLIENTS,
   STATS,
@@ -26,6 +28,7 @@ import {
   HIGHLIGHTS,
   PRODUCTS,
 } from "../../data/site";
+import "../Blog/BlogPage.scss";
 import "./HomePage.scss";
 
 /* ── Hero ───────────────────────────────── */
@@ -473,6 +476,39 @@ const Results = () => (
   </section>
 );
 
+/* ── From the journal ───────────────────── */
+
+// The clinic queue guide, then the first post from two other industries.
+const JOURNAL = POSTS.reduce((picked, p) => {
+  if (picked.length < 3 && !picked.some((q) => q.industry === p.industry)) picked.push(p);
+  return picked;
+}, []);
+
+const Journal = () => (
+  <section className="sec--tight jrnl">
+    <div className="wrap">
+      <div className="sec-head sec-head--split">
+        <div>
+          <Reveal as="p" className="eyebrow">From the journal</Reveal>
+          <Reveal as="h2" className="display-2" delay={0.05}>
+            Short guides, written from real projects.
+          </Reveal>
+        </div>
+        <Reveal className="res__cta" delay={0.1}>
+          <Link to="/blog" className="btn btn--ghost">
+            All posts <FiArrowRight aria-hidden="true" />
+          </Link>
+        </Reveal>
+      </div>
+      <Stagger as="ul" className="jr__list" gap={0.06}>
+        {JOURNAL.map((p) => (
+          <PostRow key={p.slug} post={p} />
+        ))}
+      </Stagger>
+    </div>
+  </section>
+);
+
 /* ── Founders' note ─────────────────────── */
 
 const Note = () => (
@@ -519,6 +555,7 @@ const HomePage = () => (
     <Industries />
     <Process />
     <Results />
+    <Journal />
     <Products />
     <Note />
     <CtaBand />

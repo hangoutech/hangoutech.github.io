@@ -10,6 +10,11 @@ const post = {
   },
   title: "Marketplace vs your own website: how to stop paying 15–30% on every order",
   hook: "Amazon gives you sales. It doesn't give you customers.",
+  faqs: [
+    { q: "Should a D2C brand sell on marketplaces or its own website?", a: "Both. Use marketplaces for discovery and trust, and your own website for lower costs, customer data and repeat sales." },
+    { q: "How do I move marketplace customers to my own website?", a: "Give them a reason to buy direct, like refills, bundles or loyalty points, and make your site as easy to buy from as the marketplace. Check each marketplace's rules on package inserts." },
+    { q: "When does a D2C brand need its own website?", a: "When it sells products people buy again, marketplace fees eat most of the margin, and it's ready to put effort into bringing customers back." },
+  ],
   body: `
 For most new brands in India, marketplaces are where the first sales come from. Amazon, Flipkart, Nykaa, Meesho. The traffic is already there. You list, you sell.
 

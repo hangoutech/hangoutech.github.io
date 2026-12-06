@@ -241,6 +241,7 @@ const Header = () => {
           <NavLink to="/case-studies" className="nav__link">Work</NavLink>
           <NavLink to="/about" className="nav__link">About</NavLink>
           <NavLink to="/products" className="nav__link">Products</NavLink>
+          <NavLink to="/blog" className="nav__link">Journal</NavLink>
         </nav>
 
         <div className="hdr__end">

@@ -10,6 +10,11 @@ const post = {
   },
   title: "What parents really want to see in a school app",
   hook: "Parents don't call to complain. They call because they don't know what's going on.",
+  faqs: [
+    { q: "What should a parent app for a school or coaching centre show?", a: "Five things: attendance, test scores and progress, upcoming events, fees due, and any concerns from teachers." },
+    { q: "Should schools use WhatsApp or an app to talk to parents?", a: "Both: WhatsApp for short alerts parents will read, and an app or portal for details like marks history and receipts." },
+    { q: "How do you stop parents ignoring notifications?", a: "Send fewer of them. Only alert parents about things that need their attention." },
+  ],
   body: `
 Ask any school or coaching centre office what takes up their day, and parent calls will be near the top. "Did my son attend today?" "When is the next test?" "What were her marks?" "Is the fee due?"
 

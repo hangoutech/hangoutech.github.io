@@ -10,6 +10,11 @@ const post = {
   },
   title: "Buy an LMS or build one? An honest comparison",
   hook: "An off-the-shelf LMS costs less on day one. Not always on day 365.",
+  faqs: [
+    { q: "Should I buy an LMS or build my own?", a: "Buy if you're starting out, mostly teach with recorded videos and have simple pricing. Build if you run large live batches, have complex fees, need custom tests or want parents involved." },
+    { q: "Is a custom LMS more expensive than a ready-made one?", a: "It costs more to start. Over three years, a ready-made LMS can cost more for larger institutes once monthly fees and any share of course sales add up." },
+    { q: "What should I check before choosing an LMS?", a: "Who owns student data, whether you can change things when your exam pattern changes, how it performs on weak networks, and who supports you during a live class." },
+  ],
   body: `
 If you run a coaching centre, school or online course business, you've probably looked at ready-made learning platforms. Some are global, some are built for Indian tutors. Sign up, upload your videos, and you're live in a day.
 

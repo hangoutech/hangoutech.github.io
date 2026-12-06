@@ -10,6 +10,11 @@ const post = {
   },
   title: "Where your fleet money actually leaks, and how to see it",
   hook: "Ask a fleet owner what one vehicle earned yesterday. Most need three phone calls to answer.",
+  faqs: [
+    { q: "Where do small fleet owners lose money?", a: "Commonly through odometer gaps, fuel that doesn't match distance, expenses without bills, forgotten driver advances, missed renewals, and vehicles that quietly lose money." },
+    { q: "How can I track fuel and expenses for my taxis or lorries?", a: "Have drivers log fuel and expenses as they happen, with a photo of the bill, and check odometer readings automatically between shifts." },
+    { q: "How do I calculate driver pay without arguments?", a: "Write the pay rule down once, let it calculate from logged shifts, and show drivers the same numbers you see." },
+  ],
   body: `
 If you own a few taxis, autos or lorries, you know the routine. The vehicles go out in the morning. In the evening, you call each driver. "How many trips? How much fuel? Any expense?" You write it down somewhere. At month end, you try to work out the driver's pay.
 

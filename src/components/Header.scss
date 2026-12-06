@@ -93,6 +93,11 @@
     color: var(--ink-soft);
     transition: color 0.2s, background 0.2s;
 
+    // Six links plus the CTA get tight just above the breakpoint.
+    @media (max-width: 1100px) {
+      padding-inline: 10px;
+    }
+
     &:hover,
     &[aria-expanded="true"] {
       color: var(--ink);

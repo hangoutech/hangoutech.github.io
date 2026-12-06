@@ -10,6 +10,11 @@ const post = {
   },
   title: "Getting the second order: loyalty that works for small brands",
   hook: "The first order is expensive to win. The second should be cheap, if you ask the right way.",
+  faqs: [
+    { q: "How can a small brand get repeat customers?", a: "Focus on the second order: timed reorder reminders, simple visible loyalty points, a thank-you message after delivery, referrals and WhatsApp order updates." },
+    { q: "What loyalty program works for small D2C brands?", a: "A simple one, such as a fixed amount back for every amount spent, shown in every order confirmation and reminder." },
+    { q: "How do I know if my loyalty efforts are working?", a: "Track your repeat purchase rate: of first-time customers in a month, how many buy again within 90 days." },
+  ],
   body: `
 Most small brands put almost all their money into one thing: getting new customers. Ads, influencers, discounts for first orders.
 
