@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.3c29b83d.css",
-    "main.js": "/static/js/main.9a4c491a.js",
+    "main.css": "/static/css/main.83dd131d.css",
+    "main.js": "/static/js/main.65a972b6.js",
     "static/js/453.1bc6eabd.chunk.js": "/static/js/453.1bc6eabd.chunk.js",
     "static/media/findicus_logo.png": "/static/media/findicus_logo.11bab46a3b6cebcdce9f.png",
     "static/media/pitchiton_logo.png": "/static/media/pitchiton_logo.b39db0c75b09202c3ce6.png",
@@ -11,12 +11,12 @@
     "static/media/broadridge_logo.png": "/static/media/broadridge_logo.c63b34fd0a176d156817.png",
     "static/media/vigno_inc_logo.png": "/static/media/vigno_inc_logo.7140d9031234cf4bc654.png",
     "index.html": "/index.html",
-    "main.3c29b83d.css.map": "/static/css/main.3c29b83d.css.map",
-    "main.9a4c491a.js.map": "/static/js/main.9a4c491a.js.map",
+    "main.83dd131d.css.map": "/static/css/main.83dd131d.css.map",
+    "main.65a972b6.js.map": "/static/js/main.65a972b6.js.map",
     "453.1bc6eabd.chunk.js.map": "/static/js/453.1bc6eabd.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.3c29b83d.css",
-    "static/js/main.9a4c491a.js"
+    "static/css/main.83dd131d.css",
+    "static/js/main.65a972b6.js"
   ]
 }
