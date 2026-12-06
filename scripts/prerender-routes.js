@@ -13,11 +13,13 @@
  * Journal posts (src/data/blog/posts/<slug>.js) are found automatically and
  * appended to build/sitemap.xml, so they need no entry anywhere. Journal pages
  * also get their full text and structured data in the HTML, and the build gets
- * an llms.txt (see journal-static.js).
+ * an llms.txt (see journal-static.js). Every other page, home included, gets
+ * the HTML React renders for it (see render-static.js).
  */
 const fs = require("fs");
 const path = require("path");
 const { loadPosts, postHtml, blogIndexHtml, postSchema, blogSchema, jsonLd, llmsTxt } = require("./journal-static");
+const { renderRoutes } = require("./render-static");
 
 const ROOT = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
@@ -110,7 +112,7 @@ function addToSitemap(posts) {
   console.log(`prerender: added ${posts.length} journal posts to build/sitemap.xml`);
 }
 
-function main() {
+async function main() {
   const template = fs.readFileSync(path.join(BUILD, "index.html"), "utf8");
   const pages = [];
 
@@ -144,8 +146,13 @@ function main() {
   fs.writeFileSync(path.join(BUILD, "llms.txt"), llmsTxt(posts, industries));
   console.log("prerender: wrote build/llms.txt");
 
-  for (const [route, meta, extra] of pages) {
-    const html = render(template, route, meta, extra);
+  // Non-journal pages: render the app itself and keep what lands in #root.
+  const appRoutes = ["/", ...pages.filter(([route, , extra]) => !(extra && extra.body)).map(([route]) => route)];
+  const rendered = await renderRoutes(BUILD, template, appRoutes);
+  console.log(`prerender: rendered ${appRoutes.length} app pages for static HTML`);
+
+  for (const [route, meta, extra = {}] of pages) {
+    const html = render(template, route, meta, extra.body ? extra : { ...extra, body: rendered[route].html, head: rendered[route].head });
     console.log(`prerender: ${route} -> build/${write(route, html)}`);
     // /blogs is a common typo: serve the journal there with HTTP 200 (canonical stays /blog);
     // the app then redirects to /blog.
@@ -156,6 +163,13 @@ function main() {
       console.log(`prerender: ${route}/ -> build/${write(`${route}/index`, html)}`);
     }
   }
+
+  // Home last: every other page above was built from the untouched index.html.
+  fs.writeFileSync(path.join(BUILD, "index.html"), template.replace('<div id="root"></div>', `<div id="root">${rendered["/"].html}</div>`).replace("</head>", `${rendered["/"].head}</head>`));
+  console.log("prerender: / -> build/index.html");
 }
 
-main();
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
