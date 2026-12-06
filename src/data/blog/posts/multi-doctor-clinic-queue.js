@@ -11,6 +11,11 @@ const post = {
   },
   title: "Three doctors, one queue? Where it breaks, and how to fix it",
   hook: "One shared queue for three doctors is how you get three waiting rooms full of complaints.",
+  faqs: [
+    { q: "Should a multi-doctor clinic use one queue or several?", a: "Several. Give each doctor, chair or counter its own token series, and show all of them on one display." },
+    { q: "How should a dental clinic manage its queue?", a: "Queue by chair as well as by dentist, book long procedures with their real duration, and keep a few gaps for emergencies." },
+    { q: "How can a diagnostic lab reduce waiting?", a: "Queue each step separately (registration, sample collection, imaging), move patients to the next step automatically, and collect fasting patients first." },
+  ],
   body: `
 A single-doctor clinic has a simple queue. Patients come in, take a number, and wait for one door.
 

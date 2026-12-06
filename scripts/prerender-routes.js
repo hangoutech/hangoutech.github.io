@@ -11,10 +11,13 @@
  *
  * When you add a route in src/App.js, add it to ROUTES below (and sitemap.xml).
  * Journal posts (src/data/blog/posts/<slug>.js) are found automatically and
- * appended to build/sitemap.xml, so they need no entry anywhere.
+ * appended to build/sitemap.xml, so they need no entry anywhere. Journal pages
+ * also get their full text and structured data in the HTML, and the build gets
+ * an llms.txt (see journal-static.js).
  */
 const fs = require("fs");
 const path = require("path");
+const { loadPosts, postHtml, blogIndexHtml, postSchema, blogSchema, jsonLd, llmsTxt } = require("./journal-static");
 
 const ROOT = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
@@ -69,7 +72,8 @@ function replaceTag(html, re, replacement, label, route) {
   return html.replace(re, replacement);
 }
 
-function render(template, route, { title, description }) {
+// extra: { body, head, ogType } — page HTML for #root, tags for <head>, og:type override.
+function render(template, route, { title, description }, extra = {}) {
   const url = `${SITE}${route}`;
   const t = escapeAttr(title);
   const d = escapeAttr(description);
@@ -82,6 +86,9 @@ function render(template, route, { title, description }) {
   html = replaceTag(html, /(<meta property="og:description" content=")[^"]*(")/, `$1${d}$2`, "og:description", route);
   html = replaceTag(html, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${t}$2`, "twitter:title", route);
   html = replaceTag(html, /(<meta name="twitter:description" content=")[^"]*(")/, `$1${d}$2`, "twitter:description", route);
+  if (extra.ogType) html = replaceTag(html, /(<meta property="og:type" content=")[^"]*(")/, `$1${extra.ogType}$2`, "og:type", route);
+  if (extra.head) html = replaceTag(html, /<\/head>/, `${extra.head}</head>`, "</head>", route);
+  if (extra.body) html = replaceTag(html, /<div id="root"><\/div>/, `<div id="root">${extra.body}</div>`, '<div id="root">', route);
   return html;
 }
 
@@ -92,40 +99,53 @@ function write(route, html) {
   return path.relative(BUILD, out);
 }
 
-function addToSitemap(routes) {
+function addToSitemap(posts) {
   const file = path.join(BUILD, "sitemap.xml");
   const xml = fs.readFileSync(file, "utf8");
-  const entries = routes
-    .filter((r) => !xml.includes(`<loc>${SITE}${r}</loc>`))
-    .map((r) => `  <url>\n    <loc>${SITE}${r}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`)
+  const entries = posts
+    .filter((p) => !xml.includes(`<loc>${p.url}</loc>`))
+    .map((p) => `  <url>\n    <loc>${p.url}</loc>\n    <lastmod>${p.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`)
     .join("");
   fs.writeFileSync(file, xml.replace("</urlset>", `${entries}</urlset>`));
-  console.log(`prerender: added ${routes.length} journal posts to build/sitemap.xml`);
+  console.log(`prerender: added ${posts.length} journal posts to build/sitemap.xml`);
 }
 
 function main() {
   const template = fs.readFileSync(path.join(BUILD, "index.html"), "utf8");
   const pages = [];
 
+  const posts = loadPosts(ROOT, POSTS_DIR);
+  const journal = { body: blogIndexHtml(posts), head: jsonLd(blogSchema(posts)) };
+
   for (const [route, file] of Object.entries(ROUTES)) {
-    pages.push([route, metaFromHelmet(read(file), file)]);
+    pages.push([route, metaFromHelmet(read(file), file), route === "/blog" ? journal : {}]);
   }
+  const industries = [];
   for (const f of fs.readdirSync(path.join(ROOT, INDUSTRY_DIR)).filter((n) => n.endsWith(".js"))) {
     const rel = `${INDUSTRY_DIR}/${f}`;
-    pages.push([`/industries/${f.replace(/\.js$/, "")}`, metaFromDataFile(read(rel), rel)]);
+    const meta = metaFromDataFile(read(rel), rel);
+    const key = f.replace(/\.js$/, "");
+    pages.push([`/industries/${key}`, meta]);
+    industries.push({ key, description: meta.description });
   }
 
-  const posts = [];
-  for (const f of fs.readdirSync(path.join(ROOT, POSTS_DIR)).filter((n) => n.endsWith(".js"))) {
-    const rel = `${POSTS_DIR}/${f}`;
-    const route = `/blog/${f.replace(/\.js$/, "")}`;
-    pages.push([route, metaFromDataFile(read(rel), rel)]);
-    posts.push(route);
+  for (const post of posts) {
+    pages.push([
+      post.route,
+      metaFromDataFile(read(`${POSTS_DIR}/${post.slug}.js`), post.slug),
+      {
+        body: postHtml(post),
+        head: `<meta property="article:published_time" content="${post.date}" />${jsonLd(postSchema(post))}`,
+        ogType: "article",
+      },
+    ]);
   }
   addToSitemap(posts);
+  fs.writeFileSync(path.join(BUILD, "llms.txt"), llmsTxt(posts, industries));
+  console.log("prerender: wrote build/llms.txt");
 
-  for (const [route, meta] of pages) {
-    const html = render(template, route, meta);
+  for (const [route, meta, extra] of pages) {
+    const html = render(template, route, meta, extra);
     console.log(`prerender: ${route} -> build/${write(route, html)}`);
     // /blogs is a common typo: serve the journal there with HTTP 200 (canonical stays /blog);
     // the app then redirects to /blog.

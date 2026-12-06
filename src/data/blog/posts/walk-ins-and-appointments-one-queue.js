@@ -11,6 +11,11 @@ const post = {
   },
   title: "Walk-ins and appointments in one queue, without fights at the desk",
   hook: "\"I had an appointment!\" \"I've been sitting here an hour!\" Every receptionist knows this argument.",
+  faqs: [
+    { q: "How do clinics handle walk-in patients and appointments together?", a: "Pick one clear rule, such as fixed appointment slots, a time window for booked patients, or separate sessions, and show it on a board and on the queue display." },
+    { q: "What happens to an appointment slot if the patient doesn't show up?", a: "Give it to the next walk-in patient straight away instead of keeping it empty." },
+    { q: "How do you stop arguments at the front desk about who came first?", a: "Make the rule visible. Use different token prefixes, like A for appointments and W for walk-ins, so patients can see the mix is planned, not favouritism." },
+  ],
   body: `
 Both patients are right. That's what makes it hard.
 

@@ -10,6 +10,11 @@ const post = {
   },
   title: "Offline-first apps: what Gaadi Tracker taught us about Indian roads",
   hook: "Indian highways don't promise network. Your app shouldn't need it.",
+  faqs: [
+    { q: "What is an offline-first app?", a: "An app that saves everything on the phone first and syncs with the server when there's signal, so the user never waits for the network." },
+    { q: "Why do driver and field apps need to work offline?", a: "Highways, basements and villages often have weak or no signal. If the app stops working there, people stop using it." },
+    { q: "How do offline apps avoid bad data?", a: "By checking entries as they're made. For example, Gaadi Tracker checks that odometer readings never go backwards." },
+  ],
   body: `
 Most apps are built in offices with fast Wi-Fi. They're tested on new phones. Everything loads instantly, and nobody thinks about what happens when the signal disappears.
 
@@ -52,7 +57,7 @@ Users need to know if their data reached the owner. A small, clear sign, like "s
 
 ## Lesson 3: Protect data from honest mistakes, and dishonest ones
 
-When entries can be made offline, they can also arrive out of order. We had to make sure the numbers still made sense. For example, in Gaadi Tracker, odometer readings can't go backwards. A shift can't start at a lower reading than the last one ended. That check runs on the phone, even without network.
+When entries can be made offline, they can also arrive out of order. We had to make sure the numbers still made sense. For example, in Gaadi Tracker, odometer readings can't go backwards. A shift can't start at a lower reading than the last one ended.
 
 ## Lesson 4: Language matters as much as network
 

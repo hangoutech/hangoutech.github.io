@@ -10,6 +10,11 @@ const post = {
   },
   title: "How FPOs can go digital without confusing their members",
   hook: "An FPO with 1,000 members and one register book has a problem waiting to happen.",
+  faqs: [
+    { q: "How can an FPO go digital?", a: "Step by step: the member register first, then procurement records, payments, input sales and finally reports." },
+    { q: "Do FPO members need to use an app?", a: "Most don't. Staff use the system, and members get messages when their produce is recorded and when they're paid." },
+    { q: "What should an FPO digitise first?", a: "The member register: name, phone, village, land, crops, bank account and share capital paid." },
+  ],
   body: `
 Farmer Producer Organisations (FPOs) do a lot of work. They sign up members, collect share capital, sell seeds and fertiliser, buy produce, find buyers, and pay farmers.
 

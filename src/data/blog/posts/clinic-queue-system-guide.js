@@ -11,6 +11,12 @@ const post = {
   },
   title: "The simple guide to a queue system for small clinics",
   hook: "Your waiting room tells patients how you run your clinic before the doctor says a word.",
+  faqs: [
+    { q: "What is a clinic queue management system?", a: "A system that gives every patient a token number, shows the line on a waiting-room screen and on the patient's phone, and lets the doctor or desk call the next patient with one tap. It makes the wait visible and fair." },
+    { q: "Does a queue system reduce waiting time at a clinic?", a: "Not directly. The doctor still sees patients at the same pace. It cuts the time patients spend sitting in the waiting room, because they can wait elsewhere and come in when they're close, and it ends confusion about who is next." },
+    { q: "How long does it take to set up a queue system in a small clinic?", a: "About a week: watch a busy hour, write down your queue rules, test with staff alongside your old method, then go live." },
+    { q: "Do patients need to install an app?", a: "No. Tokens and live status can be sent as a WhatsApp or SMS link, and a TV in the waiting room shows the queue for everyone." },
+  ],
   body: `
 A crowded waiting room is normal in India. Patients expect some wait. What they don't accept is confusion. Who is next? Why did that person go in first? How long will this take?
 

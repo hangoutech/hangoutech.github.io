@@ -10,6 +10,11 @@ const post = {
   },
   title: "How to choose the right HMS for your hospital",
   hook: "Most hospitals don't pick an HMS. They pick the demo that looked best on a Tuesday afternoon.",
+  faqs: [
+    { q: "How do I choose the right hospital management system?", a: "Ask vendors to run your busiest real workflow, not their demo. Check that lab, pharmacy and billing share one patient record, that key work continues offline, and that you own and can export your data." },
+    { q: "Why do HMS implementations fail?", a: "Usually because the software doesn't match how staff actually work, it's slow at peak hours, modules don't connect, or training and support stop at go-live." },
+    { q: "Who should be involved in choosing an HMS?", a: "The people who will use it every day: someone from the front desk, a nurse, a pharmacist or lab technician, and a doctor." },
+  ],
   body: `
 Buying a hospital management system (HMS) usually goes like this. Three vendors come in. Each shows a smooth demo with sample data. One has the nicest dashboard, or the lowest price, and wins.
 

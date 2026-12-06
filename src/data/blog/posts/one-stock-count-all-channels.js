@@ -10,6 +10,11 @@ const post = {
   },
   title: "One stock count across Shopify, Amazon and your store",
   hook: "Nothing hurts a new brand like cancelling an order because the stock sheet was wrong.",
+  faqs: [
+    { q: "How do I stop overselling across Shopify, Amazon and my store?", a: "Keep one master stock count that every channel reads from and updates, instead of a spreadsheet updated once a day." },
+    { q: "What do I need before syncing inventory across channels?", a: "Matching SKUs for each product on every channel. Without them, no system can link the listings." },
+    { q: "Do I still need physical stock counts?", a: "Yes. A quick weekly count of your top products catches mismatches early." },
+  ],
   body: `
 Here's a common story. A brand sells on its Shopify store, on Amazon, on Meesho, and at a small physical store or exhibition. Stock is tracked in a Google Sheet. Someone updates it every evening.
 

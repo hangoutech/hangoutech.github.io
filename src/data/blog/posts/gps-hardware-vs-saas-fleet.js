@@ -10,6 +10,11 @@ const post = {
   },
   title: "GPS hardware vs fleet software: what Indian fleet owners should know",
   hook: "You can put a GPS box in every truck and still not know where your fuel money goes.",
+  faqs: [
+    { q: "What is the difference between a GPS tracker and fleet management software?", a: "A GPS tracker shows where a vehicle is. Fleet software shows what each vehicle earned and spent, calculates driver pay and reminds you about renewals." },
+    { q: "Do small fleet owners need GPS tracking?", a: "If theft or misuse is your main worry, yes. If the main problem is not knowing what each vehicle earns, start with fleet software." },
+    { q: "Can fleet software track location without a GPS device?", a: "Many fleet apps use the driver's phone for location. It's less precise than a wired device but often good enough for a small fleet." },
+  ],
   body: `
 Talk to fleet owners and you'll hear two kinds of advice. "Put a GPS tracker in every vehicle." And "get a fleet management app." Often from people selling one or the other.
 

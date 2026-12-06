@@ -10,6 +10,11 @@ const post = {
   },
   title: "Why patients don't show up, and 5 simple ways to cut no-shows",
   hook: "Every empty slot is a doctor's hour you've already paid for.",
+  faqs: [
+    { q: "Why do patients miss appointments?", a: "Mostly because they forget, feel better, find cancelling harder than not turning up, or booked in two places." },
+    { q: "What is the best way to reduce no-shows at a clinic?", a: "Send WhatsApp reminders the evening before and a couple of hours before, make cancelling one tap, and fill freed slots from a waitlist." },
+    { q: "How many appointment reminders should a clinic send?", a: "Two is usually enough: one the evening before and one a couple of hours before." },
+  ],
   body: `
 A patient books for 11 am. At 11 am, the chair is empty. The doctor waits. Staff call the patient, who says "oh, I forgot" or doesn't pick up.
 

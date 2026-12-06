@@ -10,6 +10,11 @@ const post = {
   },
   title: "Selling on WhatsApp without spamming people",
   hook: "Your customers read WhatsApp all day. Just not your broadcasts.",
+  faqs: [
+    { q: "How should brands use WhatsApp without spamming customers?", a: "Send what customers want: order updates, timed reorder reminders, quick answers and back-in-stock alerts they asked for. Send promotions rarely." },
+    { q: "Do I need the WhatsApp Business API?", a: "For real volume, yes. The official WhatsApp Business platform supports automatic order updates, approved templates and several team members on one number." },
+    { q: "How do I get permission to message customers on WhatsApp?", a: "Ask at checkout with a clear option, such as \"Get order updates on WhatsApp\"." },
+  ],
   body: `
 WhatsApp is where Indian customers spend their day. So it makes sense that brands want to be there too.
 

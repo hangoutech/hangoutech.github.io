@@ -11,6 +11,11 @@ const post = {
   },
   title: "How much does a clinic queue system cost in India?",
   hook: "A token machine, a TV screen, an app. Prices go from free to a lot. Here's what you actually pay for.",
+  faqs: [
+    { q: "How much does a clinic queue system cost in India?", a: "It depends mostly on the software: free apps for simple needs, monthly plans, or a one-time custom build. Hardware can be as little as a TV you already own, and running costs are mostly WhatsApp or SMS messages." },
+    { q: "Does a clinic need a token printing machine?", a: "Usually not. For a clinic seeing a few dozen patients a day, desk staff can issue tokens from a phone or tablet, or patients can take their own token on WhatsApp." },
+    { q: "What should I ask a queue system vendor before buying?", a: "The total cost over three years, whether it fits how you mix walk-ins and appointments, what happens when the internet goes down, who supports you, and whether you can export your data." },
+  ],
   body: `
 Search for "clinic token system" and you'll find everything. Free apps. Token printing machines. Monthly software plans. Custom systems.
 

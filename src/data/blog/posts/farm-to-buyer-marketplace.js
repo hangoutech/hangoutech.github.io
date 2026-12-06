@@ -10,6 +10,11 @@ const post = {
   },
   title: "Farm-to-buyer marketplaces: cut out the middleman without losing trust",
   hook: "Farmers know the middleman takes a big cut. They also know he pays on time.",
+  faqs: [
+    { q: "Why do farmers keep selling to middlemen?", a: "Middlemen offer fast payment, credit before harvest, transport, certainty that the whole lot will be bought, and a long relationship." },
+    { q: "What makes an agri marketplace succeed?", a: "Fast and certain payment, transparent pricing, trusted quality grading, logistics, and regular buyers." },
+    { q: "Should an agri marketplace remove all intermediaries?", a: "Usually not. Working with FPOs, village agents and local traders, with clear fees, tends to work better than trying to remove everyone." },
+  ],
   body: `
 Many agritech ideas start with the same line: "Farmers lose money to middlemen. Let's connect them directly with buyers."
 

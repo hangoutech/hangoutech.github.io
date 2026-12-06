@@ -11,6 +11,11 @@ const post = {
   },
   title: "Paper tokens vs a digital queue: what really changes at the front desk",
   hook: "The paper token works fine. Until two patients show up holding number 14.",
+  faqs: [
+    { q: "Is a paper token system good enough for a small clinic?", a: "For a single doctor with simple days, often yes. It starts to break when you mix phone or WhatsApp bookings with walk-ins, add doctors, or get crowded regularly." },
+    { q: "What is the main benefit of a digital token system over paper?", a: "All tokens come from one place, patients can see the queue themselves, and you get real numbers like average wait time and peak hours." },
+    { q: "How do I switch from paper tokens to a digital queue?", a: "Run both side by side for a day, keep the token numbering patients are used to, put the display where patients already look, and keep staff training under five minutes." },
+  ],
   body: `
 Most small clinics in India still run on paper tokens. A stack of numbered slips, a register, and a receptionist with a very good memory.
 

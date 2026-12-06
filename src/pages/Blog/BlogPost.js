@@ -41,19 +41,6 @@ const BlogPost = () => {
   const related = relatedPosts(post);
   const url = `${SITE}${post.path}`;
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.meta.description,
-    datePublished: post.date,
-    dateModified: post.date,
-    mainEntityOfPage: url,
-    author: { "@type": "Organization", name: "Hangoutech", url: SITE },
-    publisher: { "@type": "Organization", name: "Hangoutech", url: SITE },
-    keywords: post.meta.keywords,
-  };
-
   return (
     <article className="post" style={{ "--acc": post.color }}>
       <Helmet>
@@ -65,7 +52,6 @@ const BlogPost = () => {
         <meta property="og:url" content={url} />
         <meta property="og:title" content={post.meta.title} />
         <meta property="og:description" content={post.meta.description} />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
 
       <header className="post__head">
@@ -98,6 +84,18 @@ const BlogPost = () => {
 
       <div className="wrap post__col">
         <Prose source={post.body} className="post__body" />
+
+        {post.faqs && (
+          <section className="prose post__faq" aria-labelledby="common-questions">
+            <h2 id="common-questions">Common questions</h2>
+            {post.faqs.map((f) => (
+              <div key={f.q} className="post__qa">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
 
         <Reveal className="post__aside">
           <p>

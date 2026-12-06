@@ -10,6 +10,11 @@ const post = {
   },
   title: "How to stop \"where is my order?\" calls with live tracking",
   hook: "Your team spends hours every day answering one question.",
+  faqs: [
+    { q: "How can I reduce \"where is my order?\" calls?", a: "Send a tracking link on WhatsApp when the order leaves, a message when the delivery is next, and a delivered message with proof." },
+    { q: "Do customers need an app to track their delivery?", a: "No. A link that opens in the browser is enough." },
+    { q: "How accurate should delivery time estimates be?", a: "Give a time window rather than an exact time, narrow it as the vehicle gets close, and tell the customer if it slips." },
+  ],
   body: `
 "Where is my order?" It's the most common question in logistics. Customers ask on the phone, on WhatsApp, by email. Your team asks the driver. The driver, who's driving, picks up and says "15 minutes." Your team passes it on.
 

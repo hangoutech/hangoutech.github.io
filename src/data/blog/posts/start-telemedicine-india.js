@@ -10,6 +10,11 @@ const post = {
   },
   title: "Starting telemedicine in India: what you actually need (and what you don't)",
   hook: "A Zoom link and a UPI QR isn't a telemedicine service. But you don't need a huge build either.",
+  faqs: [
+    { q: "What do I need to start telemedicine in India?", a: "Five things: slot booking, payment while booking, a reliable video call, digital prescriptions, and a record of every consultation. Follow the Telemedicine Practice Guidelines published in 2020." },
+    { q: "Is WhatsApp video enough for online consultations?", a: "It works as a stopgap, but links get lost, payments get missed, prescriptions end up as photos, and patient messages sit on a personal phone." },
+    { q: "Do I need a mobile app to offer telemedicine?", a: "Not at the start. A mobile-friendly website with WhatsApp links works for most clinics. Add an app later if patients ask for one." },
+  ],
   body: `
 Many doctors started online consultations during the pandemic with whatever was at hand. A WhatsApp video call. A Google Meet link. Payment by UPI before the call.
 

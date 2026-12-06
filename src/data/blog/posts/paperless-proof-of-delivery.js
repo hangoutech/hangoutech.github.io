@@ -10,6 +10,11 @@ const post = {
   },
   title: "Paperless proof of delivery: how to get paid faster",
   hook: "The goods arrived Monday. The signed slip reached your office Friday. The payment is still waiting.",
+  faqs: [
+    { q: "What is digital proof of delivery?", a: "The driver records the delivery on a phone: a photo of the goods, the time and location, and the receiver's confirmation by OTP or signature. It reaches the office instantly." },
+    { q: "How does digital proof of delivery help me get paid faster?", a: "You can send the invoice the same day, with proof attached, instead of waiting for paper slips to come back." },
+    { q: "Does a proof of delivery app work without mobile network?", a: "It should. A good POD app saves the delivery on the phone and uploads it when the signal returns." },
+  ],
   body: `
 In logistics, you don't get paid when you deliver. You get paid when you can *prove* you delivered.
 
