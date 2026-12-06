@@ -17,6 +17,7 @@ import IndustryPage from "./pages/Industries/IndustryPage";
 import AboutPage from "./pages/About/AboutPage";
 import CaseStudiesPage from "./pages/CaseStudies/CaseStudiesPage";
 import BlogPage from "./pages/Blog/BlogPage";
+import BlogPost from "./pages/Blog/BlogPost";
 import TechStackPage from "./pages/TechStack/TechStackPage";
 import CareersPage from "./pages/Careers/CareersPage";
 import NotFound from "./pages/NotFound";
@@ -93,6 +94,7 @@ function App() {
           <Route path="/about" element={<Page><AboutPage /></Page>} />
           <Route path="/case-studies" element={<Page><CaseStudiesPage /></Page>} />
           <Route path="/blog" element={<Page><BlogPage /></Page>} />
+          <Route path="/blog/:slug" element={<Page><BlogPost /></Page>} />
           <Route path="/tech-stack" element={<Page><TechStackPage /></Page>} />
           <Route path="/careers" element={<Page><CareersPage /></Page>} />
           <Route path="/contact" element={<Page><ContactPage /></Page>} />

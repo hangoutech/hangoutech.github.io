@@ -10,6 +10,8 @@
  * source the React page uses, so the raw HTML is right before any JS runs.
  *
  * When you add a route in src/App.js, add it to ROUTES below (and sitemap.xml).
+ * Journal posts (src/data/blog/posts/<slug>.js) are found automatically and
+ * appended to build/sitemap.xml, so they need no entry anywhere.
  */
 const fs = require("fs");
 const path = require("path");
@@ -33,6 +35,8 @@ const ROUTES = {
 
 // industry pages are data-driven: meta lives in src/data/industries/<slug>.js
 const INDUSTRY_DIR = "src/data/industries";
+// journal posts: same flat `meta` block, one file per post
+const POSTS_DIR = "src/data/blog/posts";
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
@@ -48,7 +52,7 @@ function metaFromHelmet(src, file) {
   return { title: title[1].trim(), description: desc[1].replace(/\s+/g, " ").trim() };
 }
 
-function metaFromIndustry(src, file) {
+function metaFromDataFile(src, file) {
   const block = src.match(/meta:\s*{([\s\S]*?)}/);
   const get = (key) => {
     const m = block && block[1].match(new RegExp(`${key}:\\s*(["'\`])((?:\\\\.|(?!\\1).)*)\\1`));
@@ -88,6 +92,17 @@ function write(route, html) {
   return path.relative(BUILD, out);
 }
 
+function addToSitemap(routes) {
+  const file = path.join(BUILD, "sitemap.xml");
+  const xml = fs.readFileSync(file, "utf8");
+  const entries = routes
+    .filter((r) => !xml.includes(`<loc>${SITE}${r}</loc>`))
+    .map((r) => `  <url>\n    <loc>${SITE}${r}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`)
+    .join("");
+  fs.writeFileSync(file, xml.replace("</urlset>", `${entries}</urlset>`));
+  console.log(`prerender: added ${routes.length} journal posts to build/sitemap.xml`);
+}
+
 function main() {
   const template = fs.readFileSync(path.join(BUILD, "index.html"), "utf8");
   const pages = [];
@@ -97,8 +112,17 @@ function main() {
   }
   for (const f of fs.readdirSync(path.join(ROOT, INDUSTRY_DIR)).filter((n) => n.endsWith(".js"))) {
     const rel = `${INDUSTRY_DIR}/${f}`;
-    pages.push([`/industries/${f.replace(/\.js$/, "")}`, metaFromIndustry(read(rel), rel)]);
+    pages.push([`/industries/${f.replace(/\.js$/, "")}`, metaFromDataFile(read(rel), rel)]);
   }
+
+  const posts = [];
+  for (const f of fs.readdirSync(path.join(ROOT, POSTS_DIR)).filter((n) => n.endsWith(".js"))) {
+    const rel = `${POSTS_DIR}/${f}`;
+    const route = `/blog/${f.replace(/\.js$/, "")}`;
+    pages.push([route, metaFromDataFile(read(rel), rel)]);
+    posts.push(route);
+  }
+  addToSitemap(posts);
 
   for (const [route, meta] of pages) {
     const html = render(template, route, meta);
