@@ -127,6 +127,9 @@ function main() {
   for (const [route, meta] of pages) {
     const html = render(template, route, meta);
     console.log(`prerender: ${route} -> build/${write(route, html)}`);
+    // /blogs is a common typo: serve the journal there with HTTP 200 (canonical stays /blog);
+    // the app then redirects to /blog.
+    if (route === "/blog") console.log(`prerender: /blogs -> build/${write("/blogs", html)}`);
     // A route that is also a folder (/industries + /industries/<slug>): if the host
     // prefers the folder and redirects to /industries/, serve the same page there too.
     if (pages.some(([other]) => other.startsWith(`${route}/`))) {
