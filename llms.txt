@@ -1,0 +1,76 @@
+# Hangoutech
+
+> Software development company in Walajapet, Tamil Nadu, India. We design and build mobile apps, web platforms, AI agents, custom ERP and IoT for healthcare, EdTech, logistics, retail & D2C and agriculture businesses across India.
+
+- Contact: info@hangoutech.com, +91 96983 38807, https://hangoutech.com/contact
+- Clinic queue systems for small clinics, dental practices and labs are built for each clinic. We offer a free clinic visit to see where the wait comes from.
+
+## Industries
+
+- [Agriculture](https://hangoutech.com/industries/agriculture): Custom AgriTech solutions for farmers, agribusinesses and FPOs: farm management apps, agri marketplaces, crop monitoring platforms and supply chain software. Built in India.
+- [EdTech](https://hangoutech.com/industries/edtech): Custom EdTech platforms for schools, coaching centres & online learning brands: LMS, live class apps, student dashboards, and online examination systems. Built in India.
+- [Healthcare](https://hangoutech.com/industries/healthcare): Custom healthcare software development: HMS, patient portals, telemedicine apps, and appointment systems. Built for clinics, hospitals, and health-tech startups in India.
+- [Logistics](https://hangoutech.com/industries/logistics): Custom logistics software: fleet management, GPS tracking, order dispatch, warehouse management systems, and last-mile delivery apps. Built for Indian businesses.
+- [Retail & D2C](https://hangoutech.com/industries/retail-d2c): Custom ecommerce and D2C tech solutions for Indian retail brands: headless commerce, loyalty programs, multi-channel inventory, and WhatsApp commerce. Built to convert.
+
+## Our own products
+
+- [Gaadi Tracker](https://gaaditracker.in/): Android fleet and driver-hisab app for taxi, auto and lorry owners with 2 to 50 vehicles. Works offline, driver app in Tamil, Hindi, English, Tanglish and Hinglish.
+- [DostXpress](https://dostxpress.com/): Peer-to-peer intercity delivery through verified travellers, with OTP handover.
+
+## Journal
+
+Plain-English guides written from real projects.
+
+### Healthcare
+
+- [The simple guide to a queue system for small clinics](https://hangoutech.com/blog/clinic-queue-system-guide): What a clinic queue system does, what it doesn't, and how a small clinic can set one up in a week. Plain-English guide for doctors and clinic owners.
+- [Paper tokens vs a digital queue: what really changes at the front desk](https://hangoutech.com/blog/paper-token-vs-digital-queue): Paper tokens are cheap and simple, until they aren't. An honest comparison of paper tokens and a digital clinic queue, and when it's time to switch.
+- [Let patients wait at home, not in your waiting room](https://hangoutech.com/blog/let-patients-wait-at-home): How small clinics can send live token status on WhatsApp so patients wait at home, not in a crowded waiting room. What to send, when, and what to avoid.
+- [Walk-ins and appointments in one queue, without fights at the desk](https://hangoutech.com/blog/walk-ins-and-appointments-one-queue): Simple, fair rules for mixing walk-in patients and booked appointments in one clinic queue. Stop the arguments at the front desk for good.
+- [Three doctors, one queue? Where it breaks, and how to fix it](https://hangoutech.com/blog/multi-doctor-clinic-queue): Why one shared queue breaks in multi-doctor clinics, dental practices and diagnostic labs, and how to set up separate lines that still work together.
+- [How much does a clinic queue system cost in India?](https://hangoutech.com/blog/clinic-queue-system-cost-india): Token machines, TV displays, apps and WhatsApp alerts: what a clinic queue system really costs in India, what drives the price, and where clinics overspend.
+- [How to choose the right HMS for your hospital](https://hangoutech.com/blog/choose-right-hms-for-hospital): Seven questions to ask before you sign for a hospital management system, so your staff actually use it. A practical guide for small and mid-size hospitals in India.
+- [Patient portal or HMS: which does your clinic need first?](https://hangoutech.com/blog/patient-portal-or-hms-first): Got budget for one piece of software? How to decide between a patient portal and a hospital management system for your clinic, based on where your problems really are.
+- [Why patients don't show up, and 5 simple ways to cut no-shows](https://hangoutech.com/blog/reduce-patient-no-shows): Why patients miss appointments, and five simple, low-cost ways Indian clinics can cut no-shows: reminders, easy rescheduling, waitlists and more.
+- [Moving patient records off paper: a step-by-step plan for small clinics](https://hangoutech.com/blog/move-patient-records-off-paper): A practical, step-by-step plan for small clinics in India to move patient records from paper files to digital, without stopping the clinic or overwhelming staff.
+- [Starting telemedicine in India: what you actually need (and what you don't)](https://hangoutech.com/blog/start-telemedicine-india): What a clinic really needs to start online consultations in India: booking, payments, video, digital prescriptions and records. And what you can skip at the start.
+
+### EdTech
+
+- [Live classes for 500+ students: the decisions that matter](https://hangoutech.com/blog/live-class-platform-500-students): What it takes for a live-class platform to hold up when hundreds of students join at once: video, weak networks, recordings, tests and payments. Lessons from a coaching platform we built.
+- [Zoom links on WhatsApp aren't a course. When to get your own platform](https://hangoutech.com/blog/zoom-links-whatsapp-own-platform): Running classes on Zoom links and WhatsApp groups? Signs you've outgrown it, what it's costing you, and what your own learning platform should do first.
+- [How coaching centres can stop chasing fees every month](https://hangoutech.com/blog/stop-chasing-coaching-fees): A simple fee collection system for coaching centres and tuition institutes: online payments, automatic reminders, instalments and clear records. No more monthly chasing.
+- [What parents really want to see in a school app](https://hangoutech.com/blog/what-parents-want-school-app): Parents don't want another app full of features. They want to know a few things quickly. What a parent app or portal should show, and what to leave out.
+- [Buy an LMS or build one? An honest comparison](https://hangoutech.com/blog/buy-or-build-lms): Off-the-shelf LMS or a custom learning platform? An honest comparison of cost, control and fit for coaching centres, schools and online learning brands in India.
+
+### Logistics
+
+- [GPS hardware vs fleet software: what Indian fleet owners should know](https://hangoutech.com/blog/gps-hardware-vs-saas-fleet): A GPS box tells you where your vehicle is. It doesn't tell you what it earned or where the money went. How Indian fleet owners should choose between GPS hardware and fleet software.
+- [Where your fleet money actually leaks, and how to see it](https://hangoutech.com/blog/where-fleet-money-leaks): Fuel, odometer readings, driver advances, missed renewals. The common places small fleet owners in India lose money, and simple ways to see and stop it.
+- [Paperless proof of delivery: how to get paid faster](https://hangoutech.com/blog/paperless-proof-of-delivery): Paper delivery slips get lost, damaged and delayed, and so does your payment. How digital proof of delivery works and how it speeds up billing for logistics businesses.
+- [How to stop "where is my order?" calls with live tracking](https://hangoutech.com/blog/stop-where-is-my-order-calls): Customer calls asking where their delivery is eat up your team's day. How a simple live tracking link and a few automatic updates can cut those calls for logistics businesses.
+- [Offline-first apps: what Gaadi Tracker taught us about Indian roads](https://hangoutech.com/blog/offline-first-apps-gaadi-tracker): Why apps for drivers, field staff and rural users in India must work without network, and the design choices that make offline-first apps reliable. Lessons from building Gaadi Tracker.
+
+### Retail & D2C
+
+- [Why your cart abandonment is above 70%, and how to fix it](https://hangoutech.com/blog/fix-cart-abandonment-d2c): Most shoppers who add to cart never pay, usually for small, fixable reasons. Common causes of cart abandonment on Indian D2C stores and practical fixes for each.
+- [Marketplace vs your own website: how to stop paying 15–30% on every order](https://hangoutech.com/blog/marketplace-vs-own-website): Amazon, Flipkart and Nykaa bring sales, but take a big cut and keep the customer. How D2C brands in India can build a direct channel without giving up marketplaces.
+- [Getting the second order: loyalty that works for small brands](https://hangoutech.com/blog/loyalty-second-order-small-brands): Most small brands spend on getting new customers and forget the second order. Simple loyalty and repeat-purchase ideas that work for Indian D2C brands.
+- [Selling on WhatsApp without spamming people](https://hangoutech.com/blog/whatsapp-selling-without-spam): Broadcast messages get ignored or blocked. How Indian D2C brands can use WhatsApp for order updates, reorders and real conversations that customers actually want.
+- [One stock count across Shopify, Amazon and your store](https://hangoutech.com/blog/one-stock-count-all-channels): Selling on Shopify, Amazon, Meesho and in a physical store with stock in a spreadsheet? How to keep one stock count across every channel and stop cancelling orders.
+
+### Agriculture
+
+- [How to build a farmer app that farmers actually use](https://hangoutech.com/blog/farmer-app-farmers-use): Most farmer apps get installed and forgotten. What makes an agri app stick in rural India: offline use, local language, simple screens and a clear reason to open it. Lessons from Findicus.
+- [How FPOs can go digital without confusing their members](https://hangoutech.com/blog/fpo-go-digital): A practical plan for Farmer Producer Organisations (FPOs) to move member records, procurement, input sales and payments from registers to simple digital tools.
+- [Farm-to-buyer marketplaces: cut out the middleman without losing trust](https://hangoutech.com/blog/farm-to-buyer-marketplace): Agri marketplaces promise to cut out middlemen, but the middleman also offers credit, transport and fast payment. What a farm-to-buyer platform must do to actually work.
+- [Produce traceability: what buyers now ask for, and how to show it](https://hangoutech.com/blog/produce-traceability-buyers): Exporters, retailers and processors increasingly ask where produce came from and how it was handled. A simple, practical guide to farm-to-buyer traceability for agribusinesses and FPOs.
+- [Getting mandi prices and weather alerts to farmers on time](https://hangoutech.com/blog/mandi-prices-weather-alerts-farmers): Price and weather information only helps if it reaches farmers in time, in their language, for their area. How agribusinesses and FPOs can deliver useful alerts that farmers trust.
+
+## Other pages
+
+- [Services](https://hangoutech.com/services)
+- [Case studies](https://hangoutech.com/case-studies)
+- [About](https://hangoutech.com/about)
+- [Contact](https://hangoutech.com/contact)
