@@ -31,11 +31,13 @@ You could rent a bigger space. Or you could need less space.
 
 ## How a "wait anywhere" queue works
 
-1. **Patient gets a token.** At the desk, by phone, or by sending a WhatsApp message.
-2. **They get a message with a link.** It shows their token number, the token being seen now, and a rough wait time.
-3. **The link updates live.** Each time the doctor calls the next patient, it moves.
-4. **They get a nudge when it's close.** "You're 3 tokens away. Please reach the clinic in 15 minutes."
-5. **They walk in, sit briefly, and go in.**
+:::flow How "wait anywhere" works
+Patient gets a token :: At the desk, by phone, or by sending a WhatsApp message
+They get a message with a link :: Their token, the token being seen now, and a rough wait
+The link updates live :: Every time the doctor calls the next patient
+They get a nudge when it's close :: "You're 3 tokens away. Please reach the clinic in 15 minutes."
+They walk in and go in :: A short sit, not a two-hour wait
+:::
 
 No app to download. Patients in India already live on WhatsApp, so that's where the update goes.
 
@@ -43,11 +45,12 @@ No app to download. Patients in India already live on WhatsApp, so that's where 
 
 Keep messages short. People read them on the move.
 
-> **On booking:** "Hi, your token at Sunrise Clinic is 23. Now serving: 14. Track live: [link]"
-
-> **When close:** "Token 23, you're 3 away. Please reach in about 15 minutes."
-
-> **When called:** "Token 23, the doctor is ready for you."
+:::chat The three messages a patient gets: on booking, when close, when called
+out: Hi, your token at Sunrise Clinic is 23. Now serving: 14. Track live: [live link]
+out: Token 23, you're 3 away. Please reach in about 15 minutes.
+in: On my way 👍
+out: Token 23, the doctor is ready for you.
+:::
 
 That's three messages. Don't send more. Too many updates and patients start ignoring them.
 

@@ -55,6 +55,14 @@ When produce is collected, give each lot a batch number linked to the farmer and
 
 Now any box can be traced back through the chain.
 
+:::flow Following one batch from farm to buyer
+Farm :: Farmer, plot, inputs and harvest date recorded on a phone
+Collection :: The lot gets a batch number, like TOM-1206-07
+Grading and storage :: Each step records the batch number
+Dispatch :: Batch linked to the buyer and shipment
+QR scan :: The buyer sees the whole story
+:::
+
 ## Make it easy to show
 
 A QR code on each crate or box, linked to a simple page: farm, harvest date, handling steps. Buyers scan and see the story.

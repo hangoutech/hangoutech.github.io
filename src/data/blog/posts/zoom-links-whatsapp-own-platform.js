@@ -37,6 +37,16 @@ The tools are free. The time isn't.
 - **Lost students.** When a competitor offers a proper app with recordings and tests, some students move. That's what happened to the coaching centre we worked with before they built [their own platform](/blog/live-class-platform-500-students).
 - **Your brand.** A Zoom link looks like a tuition class. A platform with your name on it looks like an institute.
 
+:::compare
+|  | WhatsApp + Zoom | Your own platform |
+| Joining class | "Sir, link please?" | Log in, tap Join |
+| Recordings | Scattered or lost | Saved by subject and chapter |
+| Attendance | Guesswork | Recorded automatically |
+| Fees | Notebook and phone calls | Paid inside, with reminders |
+| Access | Old students still get links | Only paid students get in |
+| Your brand | Looks like a tuition class | Looks like an institute |
+:::
+
 ## What your own platform should do first
 
 You don't need everything on day one. Start with the things that remove the most admin:

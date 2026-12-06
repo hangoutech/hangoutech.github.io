@@ -25,6 +25,15 @@ Yet many farmers still sell on the trader's word and learn about the storm after
 - **Too many messages.** Farmers get so many forwards that the important one gets lost.
 - **No advice.** "Heavy rain expected" without "so delay spraying" doesn't help much.
 
+:::compare
+| Alerts farmers ignore | Alerts farmers act on |
+| A district-wide forecast | A forecast for their area |
+| Prices the next day | Prices in the morning, before market |
+| English or formal language | Short, in their language, or a voice note |
+| Daily forwards | Only when it matters |
+| Information only | Information plus what to do |
+:::
+
 ## What useful alerts look like
 
 ### Local
@@ -38,9 +47,10 @@ Prices in the morning, before the farmer decides whether to go to the market. We
 Short, clear, in the local language. Voice messages work well for farmers who prefer listening to reading.
 
 ### With a clear action
-> "Rain expected in your area tomorrow afternoon. Avoid spraying pesticide today. Cover harvested produce."
-
-> "Tomato price at Kolar market today: higher than last week. Prices at nearby markets also listed in the app."
+:::chat Alerts with a clear action
+out: Rain expected in your area tomorrow afternoon. Avoid spraying pesticide today. Cover harvested produce.
+out: Tomato price at Kolar market today: higher than last week. Prices at nearby markets are in the app.
+:::
 
 Information plus what to do. That's what makes an alert worth reading.
 

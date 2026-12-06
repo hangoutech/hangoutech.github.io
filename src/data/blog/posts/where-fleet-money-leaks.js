@@ -45,6 +45,14 @@ You don't need complicated software. You need three habits, made easy:
 
 **See every vehicle separately.** Earnings minus fuel minus expenses, per vehicle, per day. Then you can see which vehicles are working for you.
 
+:::flow From a driver's shift to the owner's phone
+Shift starts :: Odometer logged and checked against the last shift
+On the road :: Fuel and expenses logged with a photo of the bill
+Shift ends :: Final reading and trips logged
+Owner's view :: Earnings minus fuel minus expenses, per vehicle
+Month end :: Driver hisab calculated from the pay rule
+:::
+
 ## Make driver pay a rule, not a debate
 
 Most arguments with drivers happen at month end. "You said 30%." "No, I said 25% after fuel."

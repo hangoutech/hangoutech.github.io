@@ -11,6 +11,7 @@ import { INDUSTRIES } from "../site";
 export const SERIES = {
   "clinic-queue": {
     title: "Clinic Queue series",
+    short: "Clinic Queue",
     blurb: "Six short guides for small clinics, dental practices and labs on fixing the waiting room.",
     industry: "healthcare",
   },
@@ -90,7 +91,7 @@ export const POSTS = ctx
       ...post,
       slug,
       path: `/blog/${slug}`,
-      tag: industry.title,
+      tag: post.series ? `${industry.title} · ${SERIES[post.series].short}` : industry.title,
       color: industry.color,
       readMins: Math.max(3, Math.round(wordCount(`${post.hook} ${post.body}`) / 200)),
     };

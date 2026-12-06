@@ -59,6 +59,15 @@ Not just translated words, but the way farmers actually talk:
 
 Test every screen with a real farmer, on a budget phone, in the field. Not in your office.
 
+:::compare
+|  | Built for a demo | Built for the field |
+| Network | Needs good signal | Works offline |
+| Language | English first | Local language and local units |
+| Sign-up | A long form | Phone number and OTP |
+| Screens | Many features | One clear action each |
+| Tested on | Office Wi-Fi, new phones | Budget phones, in the field |
+:::
+
 ## Build trust through people
 
 Most farmers trust people more than apps. The app works best when it supports people they already trust:

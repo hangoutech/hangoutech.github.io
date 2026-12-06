@@ -25,6 +25,21 @@ The opposite, an "online-only" app, needs the internet for every tap. No signal,
 
 For a driver logging fuel at a highway pump with one bar of signal, the difference is everything.
 
+:::flow What happens when the signal drops
+Driver saves an entry :: Saved on the phone instantly
+No signal :: The app keeps working; the entry waits its turn
+Signal returns :: Entries upload in the right order
+Checks run :: Readings that go backwards are flagged
+Owner sees it :: Marked as synced on both phones
+:::
+
+:::compare
+|  | Online-only app | Offline-first app |
+| No signal | Spinner, then an error | Works as normal |
+| Data entered | Can be lost | Always saved on the phone |
+| User trust | Drops after one lost entry | Stays |
+:::
+
 ## Lesson 1: Never lose what the user entered
 
 The worst thing an app can do is lose data. A driver enters an odometer reading, taps save, the network drops, and the reading is gone. They won't trust the app again.

@@ -65,16 +65,23 @@ A D2C beauty and skincare brand we worked with had 78% cart abandonment on their
 
 In 60 days, cart abandonment dropped from 78% to 41%.
 
+:::bars Cart abandonment on the brand's own site (lower is better)
+Before :: 78 :: 78%
+After 60 days :: 41 :: 41%
+:::
+
 No magic. Just removing the small reasons people had to leave.
 
 ## Find your own leaks
 
 Before changing anything, look at where people drop off:
 
-1. Product page to cart
-2. Cart to checkout
-3. Checkout to payment
-4. Payment to success
+:::flow Where shoppers drop off, and the usual reasons
+Product page → cart :: Slow pages, unclear shipping costs
+Cart → checkout :: Surprise fees, forced sign-up
+Checkout → payment :: Too many fields, no UPI
+Payment → success :: Failed payments with no easy retry
+:::
 
 The biggest drop tells you where to start. Then try checking out on your own site, on a cheap phone, as a new customer. You'll find most problems in five minutes.
 

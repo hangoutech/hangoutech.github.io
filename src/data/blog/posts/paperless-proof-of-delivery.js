@@ -25,14 +25,24 @@ Every day that slip spends in transit is a day your invoice waits.
 - **Office time.** Someone matches slips to orders, by hand, every day.
 - **No visibility.** You don't know a delivery is done until the driver calls or comes back.
 
+:::compare
+|  | Paper slip | Digital POD |
+| Proof reaches the office | Days later | The same minute |
+| Invoice goes out | When the slip arrives | Same day |
+| Disputes | Your word against theirs | Photo, time, location and OTP |
+| Lost proof | Happens | Saved on the phone and the server |
+:::
+
 ## How digital POD works
 
 The driver uses an app on their phone. At the delivery point:
 
-1. **Photo of the delivered goods,** with time and location saved automatically.
-2. **Receiver confirms.** Either a signature on the screen, or an OTP sent to the receiver's phone.
-3. **Notes on any issue.** Damaged box, short quantity, receiver refused.
-4. **Sent instantly** to the office and, if you want, to the customer.
+:::flow At the delivery point
+Photo of the delivered goods :: Time and location saved automatically
+Receiver confirms :: A signature on screen, or an OTP sent to their phone
+Notes on any issue :: Damaged box, short quantity, receiver refused
+Sent instantly :: To the office and, if you want, to the customer
+:::
 
 The proof arrives at your office the minute the delivery happens. Not on Friday.
 

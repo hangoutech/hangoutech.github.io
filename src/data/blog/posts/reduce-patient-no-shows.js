@@ -27,11 +27,23 @@ It's rarely because they don't care. Common reasons:
 
 Most of these have the same fix: **make it easy to remember, and easy to cancel.**
 
+:::flow From booking to visit
+Booked :: WhatsApp confirmation with time, doctor and map link
+Evening before :: Reminder with "1 to confirm, 2 to reschedule"
+Cancelled? :: The slot goes to someone on the waitlist
+Two hours before :: Final reminder
+Visit :: The doctor explains why the follow-up matters
+:::
+
 ## 1. Send a reminder, at the right time
 
 One reminder the evening before, one a couple of hours before. On WhatsApp, where patients actually look.
 
-> "Hi Ramesh, reminder: your appointment with Dr. Kavitha is tomorrow at 11 am. Reply 1 to confirm, 2 to reschedule."
+:::chat A reminder that gets a reply
+out: Hi Ramesh, reminder: your appointment with Dr. Kavitha is tomorrow at 11 am. Reply 1 to confirm, 2 to reschedule.
+in: 1
+out: Thanks, see you tomorrow at 11 am. Clinic location: [map link]
+:::
 
 Two messages. Not five.
 

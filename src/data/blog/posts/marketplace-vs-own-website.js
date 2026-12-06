@@ -36,6 +36,15 @@ Every repeat sale has to be won again, and paid for again.
 - **Your brand, your story.** Your pages, your photos, your reviews.
 - **Real data.** Who buys what, how often, and what brings them back.
 
+:::compare
+|  | Marketplace | Your own website |
+| Cost per order | Commission, fees and ads | Payment gateway and shipping |
+| Customer contact | Kept by the marketplace | Yours, with permission |
+| Repeat sale | Win it and pay for it again | A WhatsApp message |
+| Competitors | Shown right next to you | Not on your page |
+| Best for | Discovery and first-time trust | Loyalty and margin |
+:::
+
 ## But don't quit marketplaces
 
 This isn't either/or. Marketplaces are great for:
@@ -57,7 +66,12 @@ The goal isn't to leave. It's to stop depending on them for everything.
 
 A D2C beauty and skincare brand we worked with got 80% of its revenue through Amazon and Nykaa, at over 20% commission. Their own site had high cart abandonment and nothing to bring customers back.
 
-We built a mobile-first storefront with loyalty points, referrals and WhatsApp order updates. Direct revenue grew 3.2x in six months. They still sell on marketplaces. They just don't depend on them anymore.
+We built a mobile-first storefront with loyalty points, referrals and WhatsApp order updates. Direct revenue grew 3.2x in six months.
+
+:::bars Direct-channel revenue for the brand
+Before :: 1 :: 1x
+After 6 months :: 3.2 :: 3.2x
+::: They still sell on marketplaces. They just don't depend on them anymore.
 
 ## Is it time for you?
 

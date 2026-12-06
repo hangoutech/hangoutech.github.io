@@ -37,7 +37,11 @@ You can still accept cash. Just record it in the same system the same day.
 ### 3. Reminders that send themselves
 Before the due date, on the due date, and a few days after. On WhatsApp, to the parent as well as the student.
 
-> "Hi, a reminder that Arjun's fee instalment of ₹5,000 for December is due on 10th. Pay here: [link]"
+:::chat A reminder parents can act on in one tap
+out: Hi, a reminder that Arjun's fee instalment of ₹5,000 for December is due on 10th. Pay here: [payment link]
+in: Paid 👍
+out: Thank you! ₹5,000 received for Arjun on 9 Dec. Receipt: [receipt link]
+:::
 
 Polite, clear, with the link right there. No phone call needed.
 
@@ -50,6 +54,14 @@ It sounds strict, but it's fair to the students who pay on time. And it means yo
 Who has paid. Who is due this week. Who is late, and by how many days. Total collected this month.
 
 If you can't answer "how much fee is pending right now?" in 10 seconds, you need this screen.
+
+:::flow A fee month with no chasing
+5 days before :: Reminder with a payment link, to parent and student
+Due date :: Second reminder
+Paid :: Recorded against the student, receipt sent
+A few days late :: Gentle reminder during the grace period
+Still unpaid :: Access pauses, and resumes the moment they pay
+:::
 
 ## What changes
 

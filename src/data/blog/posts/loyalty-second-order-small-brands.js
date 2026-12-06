@@ -30,12 +30,24 @@ Usually, not because they didn't like the product. More often:
 
 A customer who buys twice is much more likely to buy a third time. So focus on one thing first: **getting that second order.**
 
+:::flow The road to a second order
+Day 0 :: First order, with points shown in the confirmation
+Delivery :: Shipped and delivered updates on WhatsApp
+A few days later :: "How are you finding it?" with a short usage guide
+Around day 40 :: Reorder reminder, timed to when it runs out
+Second order :: Points used, referral offer shared
+:::
+
 ## Simple ideas that work
 
 ### 1. Remind them at the right time
 If your face wash lasts about 45 days, send a message around day 40:
 
-> "Hi Priya, your face wash is probably running low. Reorder in one tap: [link]"
+:::chat A reorder reminder that feels like a service
+out: Hi Priya, your face wash is probably running low. Reorder in one tap: [reorder link]
+in: Yes please, same one
+out: Done! Your ₹50 points have been applied to this order.
+:::
 
 Timed reminders for products that run out are the simplest repeat-purchase tool there is.
 

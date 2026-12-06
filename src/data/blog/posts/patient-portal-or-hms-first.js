@@ -25,6 +25,14 @@ The honest answer: **it depends on where your problems are.** Here's how to tell
 
 One fixes how you work. The other fixes how patients reach you.
 
+:::compare
+|  | HMS / clinic system | Patient portal |
+| Who uses it | Your staff, all day | Patients, on their phone |
+| What it fixes | Records, billing, lab, pharmacy | Booking, tokens, reports, payments |
+| Complaints it answers | "I typed this twice", "Where's the file?" | "I couldn't get through", "Where's my report?" |
+| Start here if | Inside work is messy | Patients struggle to reach you |
+:::
+
 ## Start with the HMS if…
 
 - **Your records are on paper or scattered across Excel files.** You can't build a good patient portal on messy data. Reports and history need to live somewhere first.

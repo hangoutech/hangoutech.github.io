@@ -1,10 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Visual, { isVisual } from "./Visuals";
 
 /*
  * A small Markdown subset for journal posts:
  *   ## Heading, ### Subheading, - bullets, 1. numbered, > callout,
- *   **bold**, *italic*, [link](/internal or https://external), blank line = new paragraph.
+ *   **bold**, *italic*, [link](/internal or https://external), blank line = new paragraph,
+ *   and :::flow / :::compare / :::bars / :::chat / :::board visual blocks (see Visuals.js).
  */
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
@@ -27,8 +29,25 @@ const inline = (text) =>
 
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+// Pull out :::visual blocks first, then split the text between them into paragraphs.
 function parse(src) {
   const blocks = [];
+  const re = /^:::(\w+)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm;
+  let last = 0;
+  for (let m; (m = re.exec(src)); ) {
+    blocks.push(...parseText(src.slice(last, m.index)));
+    if (!isVisual(m[1])) throw new Error(`Unknown visual block :::${m[1]}`);
+    const lines = m[3].split("\n").map((l) => l.trim()).filter(Boolean);
+    blocks.push({ type: "visual", visual: m[1], caption: m[2].trim(), lines });
+    last = m.index + m[0].length;
+  }
+  blocks.push(...parseText(src.slice(last)));
+  return blocks;
+}
+
+function parseText(src) {
+  const blocks = [];
+  if (!src.trim()) return blocks;
   for (const chunk of src.trim().split(/\n\s*\n/)) {
     const lines = chunk.split("\n").map((l) => l.trim());
     const first = lines[0];
@@ -46,6 +65,8 @@ const Prose = ({ source, className = "" }) => (
   <div className={`prose ${className}`}>
     {parse(source).map((b, i) => {
       switch (b.type) {
+        case "visual":
+          return <Visual key={i} type={b.visual} caption={b.caption} lines={b.lines} />;
         case "h2":
           return <h2 key={i} id={slugify(b.text)}>{inline(b.text)}</h2>;
         case "h3":
