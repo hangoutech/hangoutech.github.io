@@ -43,11 +43,12 @@ Not a complicated tracking page. Just:
 When an order is dispatched, the customer gets a WhatsApp or SMS message with a link. No app to download. The link shows the status and, once the vehicle is on its way, the live location.
 
 ### Three automatic updates
-> "Your order has been dispatched. Expected today between 2 and 5 pm. Track here: [link]"
-
-> "Your delivery is next. Arriving in about 20 minutes."
-
-> "Delivered at 3:42 pm. Received by Suresh. View proof: [link]"
+:::chat Three updates: dispatched, you're next, delivered
+out: Your order has been dispatched. Expected today between 2 and 5 pm. Track here: [tracking link]
+out: Your delivery is next. Arriving in about 20 minutes.
+in: Ok, someone is at the gate
+out: Delivered at 3:42 pm. Received by Suresh. View proof: [photo link]
+:::
 
 That's enough. Each message answers a question before it's asked.
 

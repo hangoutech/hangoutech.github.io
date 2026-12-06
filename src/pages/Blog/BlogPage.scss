@@ -67,18 +67,6 @@
     white-space: nowrap;
   }
 
-  &__series {
-    background: var(--card);
-
-    .display-3 {
-      margin-top: 14px;
-    }
-
-    .lede {
-      margin-top: 12px;
-    }
-  }
-
   &__feature {
     --c: var(--red);
     display: grid;

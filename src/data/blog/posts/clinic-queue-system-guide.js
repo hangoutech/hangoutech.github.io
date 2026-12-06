@@ -28,6 +28,14 @@ At its simplest, a queue system does three jobs:
 
 That's it. Everything else, like SMS alerts, reports and multi-doctor rules, is built on top of these three.
 
+:::flow A patient's evening with a queue system
+Arrives or books :: Gets token 23 at the desk, by phone or on WhatsApp
+Gets a live link :: Sees "Now serving 17" on their phone
+Waits anywhere :: At home, at work, or at the tea shop next door
+Gets a nudge :: "You're 3 away. Please come in 15 minutes."
+Is called in :: The doctor taps "Call next". Screen and phone update together.
+:::
+
 ## What it doesn't do
 
 A queue system will not make your doctor see patients faster. If each consultation takes 10 minutes and 40 people are waiting, the last person still waits a long time.
@@ -35,6 +43,14 @@ A queue system will not make your doctor see patients faster. If each consultati
 What it changes is how that wait *feels*. A patient who can see "Token 23, now serving 17" is calm. A patient staring at a closed door for an hour is not. And a patient who can wait at home and walk in when called is happiest of all.
 
 It also gives you something you've probably never had: real numbers. How long patients actually wait. Which hours are the worst. Which doctor runs late, and when.
+
+:::compare
+|  | Without a queue system | With a queue system |
+| Who's next? | Whoever the desk remembers | Clear token order on screen |
+| How long? | Patients keep asking the desk | Shown live on their phone |
+| Where to wait? | A crowded waiting room | Anywhere nearby |
+| Your numbers | None | Average wait, peak hours, no-shows |
+:::
 
 ## Signs your clinic needs one
 
@@ -56,6 +72,11 @@ Tokens can come from the front desk, a WhatsApp message, or an online booking. T
 ### 2. A display patients can see
 A TV in the waiting room showing "Now serving" and "Next" does a lot of the work. It doesn't need to be fancy. Big numbers, readable from the back row.
 
+:::board What the waiting-room screen can look like
+| Room | Now serving | Next |
+| Room 1 · Dr. Priya | 17 | 18 |
+:::
+
 ### 3. Updates on the patient's phone
 This is the part that empties your waiting room. Send the token number on WhatsApp, then a message when they're 3 or 4 tokens away. Many patients will gladly wait at a nearby shop or at home. We cover this in [Let patients wait at home, not in your waiting room](/blog/let-patients-wait-at-home).
 
@@ -64,13 +85,14 @@ One button: "Call next." Maybe a second: "Skip, patient not here." If it needs t
 
 ## How to set one up in a week
 
-**Day 1–2: Watch a busy hour.** Before buying anything, sit in your own waiting room during peak time. Note when patients arrive, when they go in, and where the wait piles up.
+:::flow Setting up in one week
+Day 1–2: Watch a busy hour :: Before buying anything, sit in your own waiting room at peak time. Note when patients arrive, go in, and where the wait piles up.
+Day 3: Write your rules down :: How do walk-ins and appointments mix? What if a patient misses their call? Who can move someone up? One page.
+Day 4–5: Set up and test with staff :: Run it next to your old method for a day.
+Day 6–7: Go live and tell patients :: A small board at the entrance: "Scan to get your token on WhatsApp."
+:::
 
-**Day 3: Write your rules down.** How do walk-ins and appointments mix? What happens if a patient misses their call? Who can move someone up the line? Write it on one page. (Our post on [mixing walk-ins and appointments](/blog/walk-ins-and-appointments-one-queue) helps here.)
-
-**Day 4–5: Set up the system and test it with staff.** Run it in parallel with your old method for a day.
-
-**Day 6–7: Go live and tell patients.** A small board at the entrance helps: "Scan to get your token on WhatsApp."
+Our post on [mixing walk-ins and appointments](/blog/walk-ins-and-appointments-one-queue) helps with day 3.
 
 ## Off-the-shelf or built for you?
 

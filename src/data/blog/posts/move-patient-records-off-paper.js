@@ -21,6 +21,14 @@ You don't need to scan every old file before you start. That's the most common r
 
 **Start digital from today, and bring old records in only when a patient returns.** Within a year, most of your active patients will be digital, without a big scanning project.
 
+:::flow The no-scanning approach
+From today :: Every new visit goes into the system
+A patient returns :: Pull their paper file one last time
+Type in the key details :: Long-term conditions, allergies, current medicines
+Photograph old reports :: Attach them to the digital record
+Mark the file "digitised" :: Store it away for good
+:::
+
 ## Step 1: Decide what a "record" includes
 
 Keep it simple at the start. For each visit:

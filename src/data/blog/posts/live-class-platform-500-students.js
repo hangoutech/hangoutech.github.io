@@ -15,6 +15,14 @@ Running a live class for 30 students is easy. Any video tool works. Running one 
 
 We built an online learning platform for an IIT-JEE and NEET coaching centre in Bengaluru with over 2,000 students. Before, classes ran on Zoom links shared over WhatsApp, fees came in by bank transfer, and marks lived in Excel. The new platform handles 500 students in a live class at once.
 
+:::compare The coaching centre, before and after
+|  | Before | After |
+| Classes | Zoom links on WhatsApp | One tap in the app |
+| Fees | Bank transfers, chased by phone | Paid online, fully automated |
+| Marks | Excel sheets | Auto-graded tests, instant scores |
+| Parents | Called the office | Parent portal |
+:::
+
 Here are the decisions that matter most when you plan for that kind of scale.
 
 ## Decision 1: Plan for the first five minutes
@@ -62,6 +70,11 @@ Most students study on their phones. A companion Android app made it easier to j
 ## What changed
 
 For this coaching centre, student retention went from 68% to 89% year on year. Students were leaving for competitors with better platforms. Now they had one of their own.
+
+:::bars Student retention at the coaching centre, year on year
+Before the platform :: 68 :: 68%
+After the platform :: 89 :: 89%
+:::
 
 The platform didn't make the teaching better. The teachers were already good. It removed the friction that was making students leave.
 

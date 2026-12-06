@@ -15,6 +15,15 @@ Many doctors started online consultations during the pandemic with whatever was 
 
 It worked as a stopgap. But it's messy to run long-term. Links get lost, payments get missed, prescriptions get sent as photos, and there's no record of who was seen when.
 
+:::compare
+|  | The stopgap | A proper setup |
+| Booking | "Call me around 4" | A time slot with reminders |
+| Payment | "Please pay now" at the start of the call | Paid while booking |
+| Prescription | Photo of handwriting | Digital, with registration number |
+| Records | Scattered across chats | Every consultation saved |
+| Patient messages | On the doctor's personal phone | On a clinic account |
+:::
+
 If you want to offer online consultations properly, here's what you actually need, and what can wait.
 
 ## First, follow the rules

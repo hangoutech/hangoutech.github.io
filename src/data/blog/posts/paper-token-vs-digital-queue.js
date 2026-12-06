@@ -42,6 +42,16 @@ At the end of the day, the slips go in the bin. You don't know your average wait
 
 **You get real numbers.** Average wait, peak hours, no-shows. Small facts that help you decide whether to add a session, move a doctor's timing, or hire help for the desk.
 
+:::compare Paper tokens and a digital queue, side by side
+|  | Paper tokens | Digital queue |
+| Cost to start | Almost nothing | A screen and the software |
+| Phone and WhatsApp bookings | Kept separately, so clashes happen | Join the same line |
+| "How long?" questions | All go to the desk | Answered on screen and phone |
+| Receptionist on leave | The queue goes with them | Anyone can run it |
+| Records | Slips go in the bin | Wait times, peak hours, no-shows |
+| Best for | One doctor, simple days | Busy clinics, mixed bookings |
+:::
+
 ## What doesn't change
 
 Your patients still come in, take a seat, and wait to be called. The flow stays the same. That's important. The best queue systems copy how your desk already works, just without the paper.

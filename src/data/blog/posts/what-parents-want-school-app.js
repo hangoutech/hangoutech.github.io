@@ -53,6 +53,12 @@ Both, used for different jobs.
 
 The WhatsApp message links into the app. Parents get the alert where they already are, and the detail when they want it.
 
+:::chat Alerts parents actually read
+out: Ravi was absent today. If this is unexpected, please call the office.
+out: Unit test results are out. Ravi scored 72 in Maths, up from 65. Details: [app link]
+out: Term fee of ₹8,000 is due on 10th. Pay in the app: [app link]
+:::
+
 ## What it does for the school
 
 - **Fewer calls to the office.** Staff spend their time on real issues.

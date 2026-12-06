@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Lenis from "lenis";
 import "./styles/global.scss";
@@ -63,6 +63,12 @@ function ScrollToTop() {
   return null;
 }
 
+// People type /blogs; the journal lives at /blog.
+const BlogsRedirect = () => {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/blog/${slug}` : "/blog"} replace />;
+};
+
 const Page = ({ children }) => (
   <motion.main
     id="main"
@@ -95,6 +101,8 @@ function App() {
           <Route path="/case-studies" element={<Page><CaseStudiesPage /></Page>} />
           <Route path="/blog" element={<Page><BlogPage /></Page>} />
           <Route path="/blog/:slug" element={<Page><BlogPost /></Page>} />
+          <Route path="/blogs" element={<BlogsRedirect />} />
+          <Route path="/blogs/:slug" element={<BlogsRedirect />} />
           <Route path="/tech-stack" element={<Page><TechStackPage /></Page>} />
           <Route path="/careers" element={<Page><CareersPage /></Page>} />
           <Route path="/contact" element={<Page><ContactPage /></Page>} />

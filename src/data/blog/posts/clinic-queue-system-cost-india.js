@@ -53,6 +53,15 @@ Someone has to set it up, train your staff, and fix things when the internet goe
 
 **Where clinics underspend:** this part. A cheap system with no support often ends up unused within a few months.
 
+:::compare The five parts, at a glance
+| Part | Low-cost way | Where clinics overspend |
+| Display | A regular TV you may already have | Special "token display" hardware |
+| Token issue | Desk staff on a phone or tablet | A printer kiosk for 40 patients a day |
+| Patient updates | A live link and 2–3 messages | 5–6 messages per patient |
+| Software | Fits your rules, paid once | Monthly plans that never end |
+| Setup and support | A team that picks up the phone | Skipping it to save money |
+:::
+
 ## What drives the price up
 
 The software gets more complex, and costs more, when you need:

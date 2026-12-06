@@ -76,7 +76,7 @@ const BlogPost = () => {
             </Link>
             <span className="jr__tag">
               <span className="jr__dot" style={{ background: post.color }} />
-              {series ? series.title : post.tag}
+              {post.tag}
             </span>
           </motion.div>
           <h1 className="post__title">

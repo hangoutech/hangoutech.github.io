@@ -38,6 +38,14 @@ Only to customers who asked to be told.
 - Long messages with many emojis and capital letters
 - Messages at 10 pm
 
+:::compare
+| Customers welcome | Customers mute or block |
+| Order confirmed, shipped, delivered | "FLAT 40% OFF!!!" every few days |
+| A reorder reminder when it runs out | The same offer sent to everyone |
+| Quick answers to their questions | Long messages full of emojis |
+| Back in stock, when they asked | Messages late at night |
+:::
+
 ## Let customers buy inside the chat
 
 The best WhatsApp experience lets customers act without leaving the chat:
@@ -48,6 +56,14 @@ The best WhatsApp experience lets customers act without leaving the chat:
 - **Track the order** in the same chat
 
 The fewer steps between "I want this" and "paid," the more orders you get.
+
+:::chat Buying without leaving the chat
+out: Hi Meera, your coffee is probably running low. Reorder your usual 250g pack?
+in: Yes
+out: ₹449 with free delivery. Pay by UPI: [payment link]
+in: Paid
+out: Thank you! Order confirmed. Track it here: [tracking link]
+:::
 
 ## Do it properly: use the official WhatsApp Business platform
 

@@ -24,6 +24,14 @@ Cancelled orders hurt more than lost sales. Marketplaces can penalise you for th
 - **Returns get forgotten.** A return comes back to the warehouse, but the stock doesn't go back up anywhere.
 - **One person holds it together.** When they're on leave, the sheet falls behind.
 
+:::compare
+|  | Spreadsheet | One master count |
+| Updated | Once a day | With every sale |
+| Each channel shows | Its own number | The same number |
+| Returns | Often forgotten | Added back once checked |
+| Overselling | Happens on busy days | Rare |
+:::
+
 ## The fix: one stock number, shared everywhere
 
 The idea is simple. **Keep one master stock count. Every channel reads from it and writes to it.**
@@ -32,6 +40,13 @@ The idea is simple. **Keep one master stock count. Every channel reads from it a
 - A sale in the store reduces it too.
 - A return adds stock back once it's checked.
 - New stock from the supplier is added once, and every channel sees it.
+
+:::flow One sale, every channel updated
+Order on Amazon :: The master count drops from 5 to 4
+Master stock count :: The one true number
+Shopify, Meesho and the store :: All show 4 within minutes
+Return checked in :: Count goes back up everywhere
+:::
 
 ## What you need to make it work
 

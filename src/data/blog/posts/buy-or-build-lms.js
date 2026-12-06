@@ -33,6 +33,16 @@ We build custom platforms, so take this with that in mind. But honestly, **a rea
 - **Your brand matters.** You want your own app in the Play Store, not a page on someone else's platform.
 - **The platform takes a cut of your revenue.** At scale, a percentage of every sale gets expensive fast.
 
+:::compare
+|  | Buy a ready-made LMS | Build your own |
+| Cost to start | Low | Higher |
+| Ongoing cost | Monthly fees, sometimes a cut of sales | Hosting and support |
+| Big live batches | Often limited or costly | Built for your size |
+| Complex fees, parents, custom tests | Usually basic | Built around you |
+| Your brand | Their platform | Your own app |
+| Best for | Starting out, recorded courses | Growing institutes |
+:::
+
 ## Compare the cost over three years, not one month
 
 This is where most comparisons go wrong.

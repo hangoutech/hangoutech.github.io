@@ -45,6 +45,13 @@ Morning for appointments, evening for walk-ins. Or the reverse.
 
 **Watch out for:** patients who don't fit either session. Keep a few emergency slots.
 
+:::compare The three rules at a glance
+|  | Fixed slots | Time window | Separate sessions |
+| How it works | Every third token is for appointments | Booked patients seen within 15 minutes of their time | Mornings for bookings, evenings for walk-ins |
+| Best when | About a third of patients book | Most patients book | Mixing causes trouble every day |
+| Watch out for | Give no-show slots to walk-ins | Be strict about late arrivals | Keep a few emergency slots |
+:::
+
 ## Show the rule to patients
 
 Whichever rule you choose, put it on a board near the desk, in plain words:
@@ -57,8 +64,11 @@ When patients can read the rule, they argue with the board, not with your recept
 
 A queue display that shows both types of tokens helps a lot. For example:
 
-- **Now serving:** A-07 (appointment)
-- **Next:** W-15 (walk-in), then W-16, then A-08
+:::board A display that shows both lines
+| Line | Now serving | Next |
+| Appointments (A) | A-07 | A-08 |
+| Walk-ins (W) | W-14 | W-15, W-16 |
+:::
 
 Different prefixes make the mix visible. The walk-in patient can see that an appointment patient going in is part of the plan, not favouritism.
 

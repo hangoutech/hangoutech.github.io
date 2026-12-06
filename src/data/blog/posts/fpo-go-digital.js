@@ -29,6 +29,14 @@ Going digital helps. But only if it's done in a way that doesn't confuse members
 
 Don't try to do everything at once. Each step should make the next one easier.
 
+:::flow Five steps, in this order
+Member register :: Members, land, crops and bank details
+Procurement :: Weight, grade and rate recorded, with an instant receipt
+Payments :: Calculated automatically, paid to bank accounts
+Input sales :: Seeds and fertiliser on credit, tracked till harvest
+Reports :: One button for the board, funders and government
+:::
+
 ### Step 1: Member register
 Start with a clean digital list of members: name, phone, village, land, crops, bank account, share capital paid. This is the base for everything else.
 
@@ -38,6 +46,11 @@ Use field staff to update records during regular village visits, not a special d
 When a farmer brings produce, record it on a phone or tablet at the collection point: weight, quality grade, rate. The farmer gets an SMS or WhatsApp receipt immediately.
 
 This one step builds a lot of trust. Farmers see exactly what was recorded.
+
+:::chat What a farmer gets from the collection centre
+out: Received from you today: Tomato, 420 kg, Grade A at ₹18/kg. Amount ₹7,560. Payment by Friday.
+out: ₹7,560 sent to your bank account ending 4821. Thank you.
+:::
 
 ### Step 3: Payments
 With procurement recorded, the amount owed to each farmer calculates itself. Pay directly to bank accounts, with a message to the farmer when the payment is sent.

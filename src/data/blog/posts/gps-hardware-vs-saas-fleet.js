@@ -48,6 +48,16 @@ Fleet software (usually an owner app plus a driver app) focuses on the business 
 
 Some fleet apps use the driver's phone for location too. It's less precise than a wired box, but often good enough for a small fleet.
 
+:::compare
+|  | GPS tracker | Fleet software |
+| Where is the vehicle? | Yes, very accurate | Yes, from the driver's phone |
+| What did the trip earn? | No | Yes |
+| Fuel and expenses | No | Yes, with bill photos |
+| Driver pay (hisab) | No | Calculates itself |
+| Renewal reminders | No | Yes |
+| Best against | Theft and misuse | Money leaks |
+:::
+
 ## So which do you need?
 
 ### Choose GPS hardware first if…

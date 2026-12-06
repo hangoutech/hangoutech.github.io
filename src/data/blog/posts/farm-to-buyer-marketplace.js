@@ -25,6 +25,15 @@ To understand why, look at what the middleman actually does for the farmer.
 - **Certainty.** He'll buy the whole lot, every grade.
 - **A relationship.** Years of trust, both ways.
 
+:::compare
+|  | The middleman today | What a platform must match |
+| Payment | Fast, often cash | Fast, on a fixed date |
+| Credit | Before harvest | Through partners or the FPO |
+| Transport | Picks up from the village | Pickup or a transport partner |
+| Certainty | Buys the whole lot | Regular buyers, clear grades |
+| Trust | Years of relationship | Transparent prices and deductions |
+:::
+
 A marketplace that only offers "a better price" is competing against all of this. Often, the farmer still chooses the trader.
 
 ## What a marketplace must get right

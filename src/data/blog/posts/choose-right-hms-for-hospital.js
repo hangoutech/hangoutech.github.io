@@ -37,6 +37,14 @@ The waiting room is where patients judge you. Check how tokens, walk-ins and app
 ### 3. "Do lab, pharmacy and billing share one patient record?"
 When a doctor orders a test, does the lab see it instantly? Does the bill update by itself? Or does someone re-enter it?
 
+:::flow What "one patient record" looks like
+Registration :: Patient details entered once
+Doctor :: Notes, prescription and test orders
+Lab :: Sees the test order instantly
+Pharmacy :: Sees the prescription, no retyping
+Billing :: The bill builds itself from all of the above
+:::
+
 ### 4. "What works when the internet goes down?"
 In many Indian towns, it will. Ask what keeps working offline and what stops.
 

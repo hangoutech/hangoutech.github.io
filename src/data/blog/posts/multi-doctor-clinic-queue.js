@@ -36,6 +36,13 @@ The setup that works:
 
 Patients only follow their own line. The desk sees the whole picture.
 
+:::board One screen, one row per door
+| Doctor or counter | Now serving | Next |
+| Dr. Priya · General | D1-05 | D1-06 |
+| Dr. Arun · Skin | D2-12 | D2-13 |
+| Lab · Sample collection | LAB-08 | LAB-09 |
+:::
+
 ## Multi-doctor clinics
 
 A few things to plan for:
@@ -60,6 +67,13 @@ Labs often have several steps: registration and billing, sample collection, then
 - **Move patients forward automatically.** Once billing is done, the patient joins the collection queue without going back to the desk.
 - **Separate fasting patients.** Patients who came fasting for blood sugar tests should be collected first. Most labs already do this informally. Make it a visible rule.
 - **Tell patients when reports are ready.** The same WhatsApp channel that sent their token can send the report link later.
+
+:::flow A lab visit, step by step
+Registration and billing :: Patient joins the collection queue automatically
+Sample collection :: Fasting patients go first
+X-ray or ECG, if needed :: Its own queue, same patient token
+Report ready :: Link sent on the same WhatsApp chat
+:::
 
 ## What to watch out for
 
